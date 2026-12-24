@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 270" width="780" height="270">
+  <defs>
+    <marker id="waveArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="776" height="266" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <!-- Row 1: t1 Bulge near head -->
+    <text x="28" y="65" font-size="13.5" font-weight="700" fill="#0f172a">时刻 1：刚吃下</text>
+    <text x="28" y="83" font-size="12" fill="#64748b">鼓包在蛇头附近</text>
+    <g transform="translate(175, 68)">
+      <!-- Tail to Head (left to right) -->
+      <circle cx="40" cy="0" r="6" fill="#22c55e"/>
+      <circle cx="72" cy="0" r="8" fill="#22c55e"/>
+      <circle cx="104" cy="0" r="9.5" fill="#22c55e"/>
+      <circle cx="136" cy="0" r="11" fill="#22c55e"/>
+      <circle cx="168" cy="0" r="12" fill="#22c55e"/>
+      <circle cx="200" cy="0" r="13" fill="#22c55e"/>
+      <circle cx="232" cy="0" r="14" fill="#22c55e"/>
+      <circle cx="264" cy="0" r="15" fill="#22c55e"/>
+      <!-- Bulge near head -->
+      <circle cx="298" cy="0" r="19" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+      <circle cx="336" cy="0" r="23" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+      <circle cx="374" cy="0" r="19.5" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+      <!-- Head -->
+      <rect x="398" y="-18" width="44" height="36" rx="14" fill="#15803d"/>
+      <circle cx="428" cy="-7" r="3" fill="#ffffff"/>
+      <text x="336" y="-30" text-anchor="middle" font-size="12" font-weight="600" fill="#b45309">吞咽鼓包 (半径临时放大)</text>
+    </g>
+
+    <!-- Wave propagation arrow 1 -> 2 -->
+    <line x1="510" y1="92" x2="410" y2="116" stroke="#d97706" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#waveArrow)"/>
+
+    <!-- Row 2: t2 Bulge in middle -->
+    <text x="28" y="145" font-size="13.5" font-weight="700" fill="#0f172a">时刻 2：向后传</text>
+    <text x="28" y="163" font-size="12" fill="#64748b">波峰滑向身体中段</text>
+    <g transform="translate(175, 148)">
+      <circle cx="25" cy="0" r="5.5" fill="#86efac" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="2,2"/>
+      <circle cx="52" cy="0" r="7" fill="#22c55e"/>
+      <circle cx="84" cy="0" r="8.5" fill="#22c55e"/>
+      <circle cx="116" cy="0" r="10" fill="#22c55e"/>
+      <!-- Bulge at middle -->
+      <circle cx="150" cy="0" r="15.5" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+      <circle cx="188" cy="0" r="19.5" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+      <circle cx="226" cy="0" r="16.5" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+      <circle cx="262" cy="0" r="14.5" fill="#22c55e"/>
+      <circle cx="296" cy="0" r="15" fill="#22c55e"/>
+      <circle cx="332" cy="0" r="15.5" fill="#22c55e"/>
+      <circle cx="368" cy="0" r="16" fill="#22c55e"/>
+      <rect x="398" y="-18" width="44" height="36" rx="14" fill="#15803d"/>
+      <circle cx="428" cy="-7" r="3" fill="#ffffff"/>
+    </g>
+
+    <!-- Wave propagation arrow 2 -> 3 -->
+    <line x1="360" y1="172" x2="265" y2="196" stroke="#d97706" stroke-width="2" stroke-dasharray="4,3" marker-end="url(#waveArrow)"/>
+
+    <!-- Row 3: t3 Bulge reaches tail & new nodes added -->
+    <text x="28" y="225" font-size="13.5" font-weight="700" fill="#0f172a">时刻 3：到蛇尾</text>
+    <text x="28" y="243" font-size="12" fill="#64748b">尾部平滑长出新节</text>
+    <g transform="translate(175, 228)">
+      <!-- Newly grown tail nodes -->
+      <circle cx="-12" cy="0" r="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+      <circle cx="12" cy="0" r="6.5" fill="#bbf7d0" stroke="#16a34a" stroke-width="2"/>
+      <!-- Bulge near tail -->
+      <circle cx="44" cy="0" r="11" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+      <circle cx="78" cy="0" r="14" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+      <circle cx="112" cy="0" r="12.5" fill="#f59e0b" stroke="#b45309" stroke-width="2"/>
+      <circle cx="146" cy="0" r="11" fill="#22c55e"/>
+      <circle cx="180" cy="0" r="12" fill="#22c55e"/>
+      <circle cx="216" cy="0" r="13" fill="#22c55e"/>
+      <circle cx="252" cy="0" r="14" fill="#22c55e"/>
+      <circle cx="290" cy="0" r="15" fill="#22c55e"/>
+      <circle cx="328" cy="0" r="15.5" fill="#22c55e"/>
+      <circle cx="366" cy="0" r="16" fill="#22c55e"/>
+      <rect x="398" y="-18" width="44" height="36" rx="14" fill="#15803d"/>
+      <circle cx="428" cy="-7" r="3" fill="#ffffff"/>
+      <text x="0" y="-18" text-anchor="middle" font-size="11.5" font-weight="600" fill="#15803d">+新长出的尾部节点</text>
+    </g>
+  </g>
+</svg>

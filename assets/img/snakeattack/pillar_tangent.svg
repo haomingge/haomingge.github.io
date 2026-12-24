@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 320" width="780" height="320">
+  <defs>
+    <marker id="tanArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="sArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <rect x="2" y="2" width="776" height="316" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Left Main Diagram: Top-down tangent geometry -->
+  <!-- Geometry exact coordinates:
+       Pillar center c = (210, 150)
+       Orbit radius r = 90
+       Snake head p = (450, 230) -> cp = (240, 80), d = sqrt(240^2 + 80^2) = 252.982
+       unit dir (c->p) = (0.94868, 0.31623)
+       cos(angle) = 90 / 252.982 = 0.35576 -> angle = 69.16 deg, sin(angle) = 0.93458
+       Rotate dir by -angle (up-right tangent t1):
+         x = 0.94868*0.35576 + 0.31623*0.93458 = 0.3375 + 0.2955 = 0.6330
+         y = 0.31623*0.35576 - 0.94868*0.93458 = 0.1125 - 0.8866 = -0.7741
+         t1 = (210 + 90*0.6330, 150 + 90*(-0.7741)) = (267.0, 80.3)
+         Check (t1 - c) dot (p - t1) = (57.0, -69.7) dot (183.0, 149.7) = 10431 - 10434 ≈ 0! Exact right angle!
+       Rotate dir by +angle (down-left tangent t2):
+         x = 0.3375 - 0.2955 = 0.0420
+         y = 0.1125 + 0.8866 = 0.9991
+         t2 = (210 + 3.8, 150 + 89.9) = (213.8, 239.9)
+  -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <text x="260" y="30" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">俯视图：求蛇头 p 到绕行圆的切点 t1、t2</text>
+
+    <!-- Outer orbit circle (radius r = pillar + snake radius) -->
+    <circle cx="210" cy="150" r="90" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" stroke-dasharray="6,4"/>
+    <!-- Inner solid pillar -->
+    <circle cx="210" cy="150" r="64" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+    <text x="165" y="146" text-anchor="middle" font-size="12" fill="#475569">柱子</text>
+
+    <!-- Hypotenuse c -> p (d) -->
+    <line x1="210" y1="150" x2="450" y2="230" stroke="#475569" stroke-width="2" stroke-dasharray="5,4"/>
+    <text x="335" y="212" font-size="13" font-weight="600" fill="#334155">距离 d = |p - c|（斜边）</text>
+
+    <!-- Radius c -> t1 (r) -->
+    <line x1="210" y1="150" x2="267" y2="80.3" stroke="#dc2626" stroke-width="2.5"/>
+    <text x="218" y="106" font-size="13" font-weight="700" fill="#dc2626">半径 r</text>
+
+    <!-- Secondary radius c -> t2 and secondary tangent p -> t2 (faded) -->
+    <line x1="210" y1="150" x2="213.8" y2="239.9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <line x1="450" y1="230" x2="213.8" y2="239.9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+    <!-- Primary Tangent line p -> t1 -->
+    <line x1="450" y1="230" x2="274" y2="86" stroke="#16a34a" stroke-width="2.8" marker-end="url(#tanArrow)"/>
+    <text x="378" y="145" font-size="13" font-weight="700" fill="#15803d">沿切线直走入弯</text>
+
+    <!-- Exact Right-Angle Square Marker at t1 = (267.0, 80.3)
+         Unit vector t1->c = (-0.633, 0.774), scale 13 => (-8.2, 10.1)
+         Unit vector t1->p = (0.774, 0.633), scale 13 => (10.1, 8.2)
+         Corner points:
+           A = t1 + (-8.2, 10.1) = (258.8, 90.4)
+           B = t1 + (-8.2+10.1, 10.1+8.2) = (268.9, 98.6)
+           C = t1 + (10.1, 8.2) = (277.1, 88.5)
+    -->
+    <polyline points="258.8,90.4 268.9,98.6 277.1,88.5" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+
+    <!-- Angle arc at center c between c->t1 and c->p -->
+    <path d="M 230.9 124.5 A 33 33 0 0 1 241.3 160.4" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+    <text x="247" y="146" font-size="12.5" font-weight="700" fill="#1d4ed8">angle</text>
+
+    <!-- Points c, t1, t2, p -->
+    <circle cx="210" cy="150" r="4.5" fill="#0f172a"/>
+    <text x="195" y="168" font-size="13.5" font-weight="700" fill="#0f172a">c (柱心)</text>
+
+    <circle cx="267" cy="80.3" r="5.5" fill="#dc2626"/>
+    <text x="268" y="65" font-size="13.5" font-weight="700" fill="#dc2626">t1（切点，直角 90°）</text>
+
+    <circle cx="213.8" cy="239.9" r="4.5" fill="#64748b"/>
+    <text x="188" y="260" font-size="12.5" fill="#64748b">另一切点 t2</text>
+
+    <circle cx="450" cy="230" r="9" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+    <text x="445" y="256" text-anchor="middle" font-size="13.5" font-weight="700" fill="#15803d">p（蛇头位置）</text>
+
+    <!-- Formula caption -->
+    <text x="275" y="294" text-anchor="middle" font-size="12.5" fill="#334155">直角在切点 t1 处 ⇒ cos(angle) = 邻边 r / 斜边 d  （其中 r = 柱子半径 + 蛇身半径）</text>
+  </g>
+
+  <!-- Right Side Mini-Card: S-curve across 4 pillars -->
+  <g transform="translate(545, 22)" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect x="0" y="0" width="215" height="276" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="107" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">奇偶交替选切点 → S 形换柱</text>
+
+    <!-- 4 pillars from bottom to top -->
+    <circle cx="107" cy="222" r="18" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+    <text x="107" y="226" text-anchor="middle" font-size="11" fill="#334155">柱 0</text>
+
+    <circle cx="107" cy="166" r="18" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+    <text x="107" y="170" text-anchor="middle" font-size="11" fill="#334155">柱 1</text>
+
+    <circle cx="107" cy="110" r="18" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+    <text x="107" y="114" text-anchor="middle" font-size="11" fill="#334155">柱 2</text>
+
+    <circle cx="107" cy="56" r="18" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text x="107" y="60" text-anchor="middle" font-size="11" fill="#92400e" font-weight="700">柱 3</text>
+
+    <!-- S-curve path -->
+    <path d="M 142 256 L 129 222 A 22 22 0 0 0 85 222 L 129 166 A 22 22 0 0 1 85 166 L 129 110 A 22 22 0 0 0 85 110 L 129 56 A 22 22 0 1 1 86 50" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#sArrow)"/>
+
+    <text x="107" y="264" text-anchor="middle" font-size="11.5" fill="#475569">偶柱走右切、奇柱走左切</text>
+  </g>
+</svg>
