@@ -4,9 +4,14 @@ layout: compress
 # The list to be cached by PWA
 ---
 
+{% assign version = site.time | date: '?v=%s' %}
 const resource = [
     /* --- CSS --- */
-    '{{ "/assets/css/style.css" | relative_url }}',
+    '{{ "/assets/css/style.css" | relative_url }}{{ version }}',
+
+    /* --- Fonts --- */
+    '{{ "/assets/fonts/geist.woff2" | relative_url }}',
+    '{{ "/assets/fonts/geist-mono.woff2" | relative_url }}',
 
     /* --- PWA --- */
     '{{ "/app.js" | relative_url }}',
@@ -23,7 +28,7 @@ const resource = [
     /* --- Favicons & compressed JS --- */
     {% assign cache_list = site.static_files | where: 'swcache', true  %}
     {% for file in cache_list %}
-        '{{ file.path | relative_url }}'{%- unless forloop.last -%},{%- endunless -%}
+        '{{ file.path | relative_url }}{% if file.extname == ".js" %}{{ version }}{% endif %}'{%- unless forloop.last -%},{%- endunless -%}
     {% endfor %}
 ];
 

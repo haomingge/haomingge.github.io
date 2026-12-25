@@ -7,4 +7,4 @@ layout: default
   <canvas data-festival="{{ '/assets/img/festival/' | relative_url }}" aria-hidden="true"></canvas>
 </section>
 
-<script src="{{ '/assets/js/blocks.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/blocks.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

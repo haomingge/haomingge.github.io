@@ -56,7 +56,16 @@
     <link rel="dns-prefetch" href="{{ cdn.url }}" {{ cdn.args }}>
   {% endfor %}
 
+  <!-- All the fonts of the first picture, the letters should not change their shapes after it -->
+  {% assign icon_fonts = site.data.assets[origin].fontawesome.css | relative_url | replace: 'css/all.min.css', 'webfonts/' %}
   <link rel="preload" href="{{ '/assets/fonts/geist.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  {% if page.layout == 'post' or page.layout == 'categories' or page.layout == 'archives' %}
+    <link rel="preload" href="{{ '/assets/fonts/geist-mono.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  {% endif %}
+  <link rel="preload" href="{{ icon_fonts }}fa-solid-900.woff2" as="font" type="font/woff2" crossorigin>
+  {% unless page.layout == 'post' %}
+    <link rel="preload" href="{{ icon_fonts }}fa-brands-400.woff2" as="font" type="font/woff2" crossorigin>
+  {% endunless %}
 
   <!-- GA -->
   {% if jekyll.environment == 'production'
@@ -81,7 +90,8 @@
   <!-- Font Awesome -->
   <link rel="stylesheet" href="{{ site.data.assets[origin].fontawesome.css | relative_url }}">
 
-  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <!-- `v`: each deployment has its own addresses, so the service worker can keep these files, see `assets/js/pwa/sw.js` -->
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
   {% if site.toc and page.toc %}
     <link rel="stylesheet" href="{{ site.data.assets[origin].bootstrap-toc.css | relative_url }}">

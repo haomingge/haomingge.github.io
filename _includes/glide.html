@@ -1,6 +1,6 @@
 <!--
-  The mark of the selected entry in the sidebar glides over to the next one. It starts with the click and goes on
-  in the new page, so this has to run before that page is drawn.
+  The mark of the selected entry in the sidebar glides over to the next one, then the next page is opened.
+  That page shows the mark where it has arrived, so this has to run before it is drawn.
 -->
 
 <script type="text/javascript">
@@ -11,13 +11,53 @@
   const own = links.findIndex(link => link.hasAttribute("aria-current"));
   const key = links.map(link => link.pathname).join();
   const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const LONG = 320; /* ms */
   let at = own; /* the marked entry */
-  let run = null; /* the motion of the mark: { from, box, motion } */
+  let run = null; /* the motion of the mark: { from, to, box, motion } */
+  let leaving = 0;
 
-  /* the edges of an entry, counted from the corner of the list */
+  /* The browser stops drawing a page as soon as it gets the next one, a motion would freeze halfway.
+     So the next page is opened when the motion is over. It is fetched before, that makes up for the time. */
+  const asked = {};
+  function ask(link) {
+    const url = link.href.split("#")[0];
+    if (link.origin !== location.origin || url === location.href.split("#")[0] || Date.now() - asked[url] < 8000) return;
+    asked[url] = Date.now();
+    fetch(url, { headers: { "X-Ahead": "1" } }).catch(() => { asked[url] = 0; });
+  }
+  window.leave = (e, link, wait) => {
+    e.preventDefault();
+    ask(link);
+    clearTimeout(leaving);
+    leaving = setTimeout(() => {
+      leaving = 0;
+      location.href = link.href;
+    }, wait);
+  };
+
+  let resting = 0; /* the mouse on a link */
+  document.addEventListener("pointerover", e => {
+    clearTimeout(resting);
+    const link = e.pointerType === "mouse" && e.target.closest("#sidebar a, .docs-list a, #archives a");
+    if (link) resting = setTimeout(ask, 60, link);
+  });
+
+  /* the edges of an entry, counted from the corner of the list, on whole pixels of the screen like all that rests */
   const edges = n => {
     const a = list.getBoundingClientRect(), b = links[n].firstElementChild.getBoundingClientRect();
-    return { top: b.top - a.top, bottom: b.bottom - a.top, left: b.left - a.left, right: a.right - b.right };
+    const whole = v => Math.round(v * devicePixelRatio) / devicePixelRatio;
+    return { top: whole(b.top) - a.top, bottom: whole(b.bottom) - a.top, left: whole(b.left) - a.left, right: a.right - whole(b.right) };
+  };
+
+  /* the edges of the mark on its way, `t` goes from 0 to 1: the front edge is faster than the rear one, that stretches it */
+  const spring = (k, t) => (1 - Math.exp(-k * t) * (1 + k * t)) / (1 - Math.exp(-k) * (1 + k));
+  const place = (from, to, t) => {
+    const front = spring(15, t), rear = spring(9.5, t), thin = (front - rear) * 12, down = to.top > from.top;
+    const go = (edge, part) => from[edge] + (to[edge] - from[edge]) * part;
+    return {
+      top: go("top", down ? rear : front), bottom: go("bottom", down ? front : rear),
+      left: go("left", front) + thin, right: go("right", front) + thin
+    };
   };
 
   function rest() {
@@ -33,35 +73,35 @@
     at = n;
   }
 
-  /* A copy of the list in inverted colors lies on top, it is clipped to the mark.
-     The front edge is faster than the rear one, that stretches the mark on its way. */
+  /* A copy of the list in inverted colors lies exactly on top of it and is clipped to the mark.
+     Returns how long it takes until the rest of the way cannot be seen any more. */
   function glide(from, n, time) {
     mark(n);
-    if (still.matches || !list.animate) return;
+    if (still.matches || !list.animate) return 0;
 
-    const to = edges(n), height = list.offsetHeight, down = to.top > from.top;
-    const spring = (k, t) => (1 - Math.exp(-k * t) * (1 + k * t)) / (1 - Math.exp(-k) * (1 + k));
-    const frames = [];
-    for (let i = 0; i <= 30; i++) {
-      const front = spring(11, i / 30), rear = spring(6.5, i / 30), thin = (front - rear) * 12;
-      const go = (edge, part) => from[edge] + (to[edge] - from[edge]) * part;
-      const top = go("top", down ? rear : front), bottom = go("bottom", down ? front : rear);
-      frames.push({ clipPath: `inset(${top}px ${go("right", front) + thin}px ${height - bottom}px ${go("left", front) + thin}px round 8px)` });
+    const to = edges(n), height = list.getBoundingClientRect().height, frames = [];
+    for (let i = 0; i <= 24; i++) {
+      const p = place(from, to, i / 24);
+      frames.push({ clipPath: `inset(${p.top}px ${p.right}px ${height - p.bottom}px ${p.left}px round 8px)` });
     }
 
     const box = document.createElement("div"), copy = list.cloneNode(true);
     box.className = "glide";
     box.setAttribute("aria-hidden", "true");
-    box.style.cssText = `top:${list.offsetTop}px;left:${list.offsetLeft}px;width:${list.offsetWidth}px`;
-    copy.querySelectorAll("a").forEach(link => link.tabIndex = -1);
+    copy.querySelectorAll("a").forEach(link => { link.tabIndex = -1; });
     box.append(copy);
-    list.after(box);
+    list.append(box);
     list.classList.add("gliding");
 
-    const motion = copy.animate(frames, 460);
+    const motion = copy.animate(frames, LONG);
     motion.currentTime = time;
     motion.onfinish = rest;
-    run = { from, box, motion };
+    run = { from, to, box, motion };
+
+    const way = Math.max(...Object.keys(to).map(edge => Math.abs(to[edge] - from[edge])));
+    let there = time;
+    while (there < LONG && (1 - spring(9.5, there / LONG)) * way > 0.4) there += 8;
+    return there - time;
   }
 
   /* where the mark was on the last page */
@@ -90,13 +130,21 @@
   }
 
   side.addEventListener("click", e => {
-    const n = links.indexOf(e.target.closest("a"));
-    if (n < 0 || n === at || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
-    if (at < 0) mark(n);
-    else glide(edges(at), n, 0);
+    const link = e.target.closest("a"), n = links.indexOf(link);
+    if (n < 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (n === at) {
+      if (leaving) e.preventDefault(); /* a double click */
+    } else if (at < 0) {
+      mark(n);
+    } else {
+      const wait = glide(run ? place(run.from, run.to, run.motion.currentTime / LONG) : edges(at), n, 0);
+      if (wait) window.leave(e, link, wait);
+    }
   });
 
   window.addEventListener("pagehide", () => {
+    clearTimeout(leaving);
+    leaving = 0;
     try {
       sessionStorage.setItem("mark", JSON.stringify({
         key, at, left: Date.now(), scroll: side.scrollTop, from: run && run.from, time: run && run.motion.currentTime

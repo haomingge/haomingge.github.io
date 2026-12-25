@@ -668,32 +668,36 @@ $sidebar-display: "sidebar-display";
     }
   }
 
-  a[aria-current] {
-    font-weight: 600;
-
-    > span {
-      @include chosen;
-    }
+  /* the same weight as the others, the letters keep their shapes */
+  a[aria-current] > span {
+    @include chosen;
   }
 
   /* The mark on its way: a copy of the list in inverted colors, clipped to the mark */
-  .gliding a[aria-current] > span {
-    background: none;
-    color: inherit;
+  .gliding {
+    position: relative;
+
+    a[aria-current] > span {
+      background: none;
+      color: inherit;
+    }
+
+    .glide a > span {
+      background: none;
+      color: var(--paper);
+    }
   }
 
   .glide {
     position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
     pointer-events: none;
 
     > * {
       margin: 0;
       background: var(--ink);
-    }
-
-    a > span {
-      background: none;
-      color: var(--paper);
     }
   }
 
@@ -783,12 +787,17 @@ $sidebar-display: "sidebar-display";
 @keyframes arrive {
   from {
     opacity: 0;
-    transform: translateY(14px);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(8px);
   }
 }
 
 .arriving #main > .row {
-  animation: arrive 0.5s cubic-bezier(0.2, 0.9, 0.25, 1);
+  animation: arrive 0.26s ease-out, rise 0.13s steps(8); /* by whole pixels, letters are blurred between two of them */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -809,7 +818,7 @@ $sidebar-display: "sidebar-display";
   }
 
   to {
-    clip-path: circle(100% at var(--x) var(--y));
+    clip-path: circle(142% at var(--x) var(--y)); /* over the whole row, from every place in it */
   }
 }
 
@@ -827,7 +836,7 @@ $sidebar-display: "sidebar-display";
     background: var(--ink-wash);
     mix-blend-mode: difference;
     pointer-events: none;
-    animation: ink 0.5s cubic-bezier(0.3, 0.7, 0.3, 1);
+    animation: ink 0.28s cubic-bezier(0.3, 0.5, 0.5, 1);
   }
 }
 

@@ -1,12 +1,15 @@
 /*
  * A card that follows the pointer through a list, from entry to entry, its edge is lit up next to the pointer.
- * A click floods the entry with ink, the look of the selected ones.
+ * A click floods the entry with ink, the look of the selected ones, then the page is opened.
  */
 (() => {
   const ROOMS = {
     '#sidebar': 'ul a, .docs-posts a',
     '.post-content': '.docs-list a, #archives li'
   };
+
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const FLOOD = 280; /* ms, as long as the animation `ink` */
 
   Object.keys(ROOMS).forEach(name => {
     const room = document.querySelector(name), entries = ROOMS[name];
@@ -61,12 +64,13 @@
 
     if (room.id === 'sidebar') return; /* `_includes/glide.html` does it there */
     room.addEventListener('click', e => {
-      const entry = e.target.closest('a') && e.target.closest(entries);
+      const link = e.target.closest('a'), entry = link && e.target.closest(entries);
       if (!entry || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       dry();
       show(entry);
       light(entry, e);
       entry.classList.add('inked');
+      if (!still.matches) window.leave(e, link, FLOOD); /* see `_includes/glide.html` */
     });
     /* the browser may keep the page as it was left, and show it again */
     window.addEventListener('pageshow', e => e.persisted && (dry(), hide()));

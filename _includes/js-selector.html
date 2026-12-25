@@ -50,7 +50,7 @@
 {% endif %}
 
 {% capture script %}/assets/js/dist/{{ type }}.min.js{% endcapture %}
-<script defer src="{{ script | relative_url }}"></script>
+<script defer src="{{ script | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
 {% if page.math %}
   <!-- MathJax -->
@@ -75,7 +75,7 @@
 
 <!-- commons -->
 
-<script defer src="{{ '/assets/js/hover.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/hover.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 
 <script src="{{ site.data.assets[origin].bootstrap.js | relative_url }}"></script>
 

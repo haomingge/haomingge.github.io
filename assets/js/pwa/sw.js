@@ -50,6 +50,45 @@ self.addEventListener('activate', event => {
     );
 });
 
+/* The files that a page needs for its first picture come from the cache, so that it is drawn at once. After that they
+   are refreshed for the next time. The styles and the scripts get new addresses (`?v=`) with each deployment. */
+const lasting = ['fonts', 'img/favicons', 'img/festival'].map(name => `{{ "/assets/" | relative_url }}${name}/`);
+
+function isLasting(url) {
+    return /^\?v=\d+$/.test(url.search) || lasting.some(path => url.pathname.startsWith(path));
+}
+
+async function cacheFirst(event) {
+    const cached = await caches.match(event.request);
+    const answer = networkFirst(event.request);
+    if (!cached) {
+        return answer;
+    }
+    event.waitUntil(answer.catch(() => null));
+    return cached;
+}
+
+/* Pages that `_includes/glide.html` has asked for while the pointer was on their link: the visit takes the same answer */
+const ahead = new Map();
+
+function fetchAhead(url) {
+    const answer = networkFirst(new Request(url));
+    ahead.set(url, { answer, time: Date.now() });
+    return answer.then(response => response.clone());
+}
+
+async function visit(request) {
+    const url = request.url.split('#')[0], early = ahead.get(url);
+    ahead.delete(url);
+    if (early && Date.now() - early.time < 15000) {
+        const response = await early.answer.catch(() => null);
+        if (response && response.ok && !response.redirected) {
+            return response;
+        }
+    }
+    return networkFirst(request);
+}
+
 /* Own pages: network first, so that a new deployment shows up at once */
 async function networkFirst(request) {
     try {
@@ -69,9 +108,18 @@ async function networkFirst(request) {
 }
 
 self.addEventListener('fetch', event => {
-    if (event.request.method === 'GET' &&
-        new URL(event.request.url).origin === self.location.origin) {
-        event.respondWith(networkFirst(event.request));
+    const request = event.request, url = new URL(request.url);
+
+    if (request.method === 'GET' && url.origin === self.location.origin) {
+        if (isLasting(url)) {
+            event.respondWith(cacheFirst(event));
+        } else if (request.headers.has('X-Ahead')) {
+            event.respondWith(fetchAhead(request.url));
+        } else if (request.mode === 'navigate') {
+            event.respondWith(visit(request));
+        } else {
+            event.respondWith(networkFirst(request));
+        }
         return;
     }
 
