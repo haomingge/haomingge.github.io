@@ -66,7 +66,7 @@ body {
   }
 }
 
-/* --- The mouse on the squared paper, see `_includes/sparks.html` --- */
+/* --- The mouse on the squared paper, see `_includes/squares.html` --- */
 
 .squares { /* above the backgrounds, below the text */
   position: fixed;
@@ -74,6 +74,7 @@ body {
   opacity: 0.1;
   image-rendering: pixelated;
   pointer-events: none;
+  will-change: transform; /* always a layer of its own: the page is not drawn again when squares light up */
 
   .reading & {
     opacity: 0.07;
@@ -81,27 +82,6 @@ body {
 
   .home-scene & { /* below the big blocks as well */
     z-index: -1;
-  }
-}
-
-/* always layers of their own: the browser does not draw the page again when something shows up in them */
-.squares,
-.sparks {
-  will-change: transform;
-}
-
-.sparks {
-  position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 2000;
-  overflow: hidden;
-  pointer-events: none;
-
-  canvas {
-    position: absolute;
   }
 }
 
