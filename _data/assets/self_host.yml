@@ -40,8 +40,5 @@ lazysizes:
 clipboard:
   js: /assets/lib/clipboard-2.0.9/clipboard.min.js
 
-polyfill:
-  js: /assets/lib/polyfill-v3-es6/polyfill.min.js
-
 mathjax:
   js: /assets/lib/mathjax-3.2.0/tex-chtml.js

@@ -40,8 +40,7 @@ const allowedDomains = [
         '{{ site.img_cdn | split: '//' | last | split: '/' | first }}',
     {% endif %}
 
-    'cdn.jsdelivr.net',
-    'polyfill.io'
+    'cdn.jsdelivr.net'
 ];
 
 /* Requests that include the following path will be banned */
