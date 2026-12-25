@@ -8,12 +8,10 @@ $sidebar-width: 260px !default;        /* the basic width */
 $sidebar-width-small: 210px !default;  /* screen width: >= 850px, <= 1199px (iPad landscape) */
 $sidebar-width-large: 350px !default;  /* screen width: >= 1650px */
 
-/* tabs of sidebar */
+/* fonts */
 
-$tab-count: 5 !default;   /* backward compatible (version <= 4.0.2) */
-$tab-height: 3rem !default;
-$tab-cursor-height: 1.6rem !default;
-$cursor-width: 2px !default;    /* the cursor width of the selected tab */
+$font-family: "Geist", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif !default;
+$font-family-mono: "Geist Mono", "PingFang SC", "Microsoft YaHei", monospace !default;  /* dates and other labels */
 
 /* other framework sizes */
 

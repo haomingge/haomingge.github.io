@@ -7,7 +7,7 @@ layout: default
 <div class="row">
 
   <!-- core -->
-  <div id="core-wrapper" class="col-12 col-lg-11 col-xl-9 pr-xl-4">
+  <div id="core-wrapper" class="col-12{% if layout.panel_includes %} col-lg-11 col-xl-9{% endif %}">
     <div class="post pl-1 pr-1 pl-md-2 pr-md-2">
 
     {% capture _content %}
@@ -19,11 +19,6 @@ layout: default
     {% endcapture %}
 
     {% if page.layout == 'page' or page.collection == 'tabs' %}
-      {% assign tab_key = page.title | downcase %}
-      {% assign title = site.data.locales[site.lang].tabs[tab_key] | default: page.title %}
-      <h1 class="dynamic-title">
-        {{ title }}
-      </h1>
       <div class="post-content">
         {{ _content }}
       </div>
@@ -35,28 +30,27 @@ layout: default
   </div> <!-- #core-wrapper -->
 
   <!-- panel -->
+  {% if layout.panel_includes %}
   <div id="panel-wrapper" class="col-xl-3 pl-2 text-muted">
-
-    <div class="access">
-      {% include update-list.html %}
-    </div>
-
     {% for _include in layout.panel_includes %}
       {% assign _include_path = _include | append: '.html' %}
       {% include {{ _include_path }} %}
     {% endfor %}
   </div>
+  {% endif %}
 
 </div>
 
 <!-- tail -->
 {% if layout.tail_includes %}
 <div class="row">
-  <div id="tail-wrapper" class="col-12 col-lg-11 col-xl-9 pl-3 pr-3 pr-xl-4 mt-5">
+  <div id="tail-wrapper" class="col-12 col-lg-11 col-xl-9 mt-5">
+    <div class="pl-1 pr-1 pl-md-2 pr-md-2">
     {% for _include in layout.tail_includes %}
       {% assign _include_path = _include | append: '.html' %}
       {% include {{ _include_path }} %}
     {% endfor %}
+    </div>
   </div>
 </div>
 {% endif %}

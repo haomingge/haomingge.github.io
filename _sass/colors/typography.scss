@@ -1,0 +1,45 @@
+/*
+ * What the basic colors are used for, it is the same in the light and the dark mode
+ */
+
+@mixin color-usage {
+  /* Framework color */
+  --body-bg: var(--page);
+  --main-border-color: var(--line);
+
+  /* Common color */
+  --heading-color: var(--ink);
+  --label-color: var(--text-muted-color);
+  --blockquote-border-color: var(--line-strong);
+  --blockquote-text-color: var(--text-muted-color);
+  --button-bg: var(--paper);
+  --btn-border-color: var(--line);
+  --btn-backtotop-color: var(--ink);
+  --btn-backtotop-border-color: var(--line);
+
+  /* Sidebar */
+  --sidebar-muted-color: var(--text-color);
+  --sidebar-active-color: var(--ink);
+  --sidebar-btn-bg: var(--plate);
+
+  /* Topbar */
+  --topbar-text-color: var(--ink);
+  --search-wrapper-bg: var(--paper);
+  --search-wrapper-border-color: var(--line);
+  --search-icon-color: var(--text-muted-color);
+  --input-focus-border-color: var(--ink);
+
+  /* Posts */
+  --toc-highlight: var(--ink);
+  --tb-odd-bg: var(--highlight-bg-color); /* odd rows of the posts' table */
+  --tb-even-bg: var(--paper); /* even rows of the posts' table */
+  --tb-border-color: var(--line);
+  --relate-post-date: var(--text-muted-color);
+  --card-bg: var(--paper);
+  --card-border-color: var(--line);
+
+  /* Archive */
+  --timeline-color: var(--line);
+  --timeline-node-bg: var(--text-muted-color);
+  --timeline-year-dot-color: var(--paper);
+} /* color-usage */

@@ -6,26 +6,12 @@
 @import "colors/dark-syntax";
 
 html {
-  @media (prefers-color-scheme: light) {
-    &:not([data-mode]),
-    &[data-mode="light"] {
-      @include light-syntax;
-    }
-
-    &[data-mode="dark"] {
-      @include dark-syntax;
-    }
+  &:not([data-mode="dark"]) {
+    @include light-syntax;
   }
 
-  @media (prefers-color-scheme: dark) {
-    &:not([data-mode]),
-    &[data-mode="dark"] {
-      @include dark-syntax;
-    }
-
-    &[data-mode="light"] {
-      @include light-syntax;
-    }
+  &[data-mode="dark"] {
+    @include dark-syntax;
   }
 }
 
@@ -53,6 +39,11 @@ $code-radius: 6px;
   color: var(--highlighter-rouge-color);
   margin-top: 0.5rem;
   margin-bottom: 1.2em; /* Override BS Inline-code style */
+
+  @at-root div#{&} { /* a frame around code blocks */
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
 }
 
 .highlight {
@@ -175,6 +166,7 @@ div {
 
   border-top-left-radius: $code-radius;
   border-top-right-radius: $code-radius;
+  border-bottom: 1px solid var(--line);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -198,6 +190,8 @@ div {
 
   /* the label block */
   span {
+    font-family: $font-family-mono;
+
     /* label icon */
     i {
       font-size: 1rem;
@@ -267,6 +261,7 @@ div {
     > div[class^="language-"] {
       @include ml-mr(-1.25rem);
 
+      border-width: 1px 0;
       border-radius: 0;
 
       .highlight {

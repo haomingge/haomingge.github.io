@@ -7,6 +7,16 @@ layout: compress
 
 {% include assets-origin.html %}
 
+<!-- the name of the page: a tab is called the same as in the sidebar -->
+{% assign page_name = page.title %}
+{% assign tab_names = site.data.locales[site.lang].tabs %}
+{% if page.layout == 'home' %}
+  {% assign page_name = tab_names.home %}
+{% elsif page.collection == 'tabs' %}
+  {% assign tab_key = page.url | split: '/' | last %}
+  {% assign page_name = tab_names[tab_key] | default: page.title %}
+{% endif %}
+
 {% capture prefer_mode %}
   {% if site.theme_mode %}
     data-mode="{{ site.theme_mode }}"
@@ -18,7 +28,7 @@ layout: compress
 
   {% include head.html %}
 
-  <body{% if page.layout == "home" %} class="home-scene"{% endif %} data-spy="scroll" data-target="#toc" data-topbar-visible="true">
+  <body{% if page.layout == "home" %} class="home-scene"{% elsif page.layout == "post" %} class="reading"{% endif %} data-spy="scroll" data-target="#toc" data-offset="90" data-topbar-visible="true">
 
     {% include sidebar.html %}
 
@@ -41,7 +51,7 @@ layout: compress
 
     <div id="mask"></div>
 
-    <a id="back-to-top" href="#" aria-label="back-to-top" class="btn btn-lg btn-box-shadow" role="button">
+    <a id="back-to-top" href="#" aria-label="back-to-top" class="btn btn-lg" role="button">
       <i class="fas fa-angle-up"></i>
     </a>
 

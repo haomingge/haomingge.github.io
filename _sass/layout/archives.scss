@@ -18,6 +18,7 @@
   .year {
     height: 3.5rem;
     font-size: 1.5rem;
+    font-weight: 600;
     position: relative;
     left: 2px;
     margin-left: -$timeline-width;
@@ -48,7 +49,6 @@
       border: 3px solid;
       background-color: var(--timeline-year-dot-color);
       border-color: var(--timeline-node-bg);
-      box-shadow: 0 0 2px 0 #c2c6cc;
       z-index: 1;
     }
   }
@@ -60,11 +60,6 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-
-      &:nth-child(odd) {
-        background-color: var(--main-bg, #ffffff);
-        background-image: linear-gradient(to left, #ffffff, #fbfbfb, #fbfbfb, #fbfbfb, #ffffff);
-      }
 
       &::before {
         @extend %timeline;
@@ -93,7 +88,7 @@
 
     &.day {
       font-size: 85%;
-      font-family: Lato, sans-serif;
+      font-variant-numeric: tabular-nums;
     }
   }
 
@@ -102,6 +97,7 @@
     margin-left: 2.5rem;
     position: relative;
     top: 0.1rem;
+    color: var(--text-color);
 
     &:hover {
       border-bottom: none;
@@ -119,7 +115,6 @@
       top: 1.35rem;
       left: 71px;
       background-color: var(--timeline-node-bg);
-      box-shadow: 0 0 3px 0 #c2c6cc;
       z-index: 1;
     }
   }

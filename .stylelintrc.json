@@ -10,8 +10,6 @@
     "color-function-notation": "legacy",
     "alpha-value-notation": "number",
     "selector-not-notation": "simple",
-    "property-no-unknown": [true, { "ignoreProperties": ["interpolate-size"] }],
-    "selector-pseudo-element-no-unknown": [true, { "ignorePseudoElements": ["details-content"] }],
     "color-hex-length": "long",
     "declaration-block-single-line-max-declarations": 3
   }

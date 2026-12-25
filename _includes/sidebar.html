@@ -3,6 +3,12 @@
 -->
 
 <div id="sidebar" class="d-flex flex-column align-items-end">
+{% if page.layout == 'post' %}
+
+  {% include docs-nav.html %}
+
+{% else %}
+
   <div class="profile-wrapper text-center">
     <div id="avatar">
       <a href="{{ '/' | relative_url }}" class="mx-auto">
@@ -24,16 +30,13 @@
     <!-- home -->
     <li class="nav-item{% if page.layout == 'home' %}{{ " active" }}{% endif %}">
       <a href="{{ '/' | relative_url }}" class="nav-link">
-        <i class="fa-fw fas fa-home mr-xl-3 unloaded"></i>
         <span>{{ site.data.locales[site.lang].tabs.home | upcase }}</span>
       </a>
     </li>
     <!-- the real tabs -->
     {% for tab in site.tabs %}
-    <!-- posts belong to the tab of categories -->
-    <li class="nav-item{% if tab.url == page.url or page.layout == 'post' and tab.layout == 'categories' %}{{ " active" }}{% endif %}">
+    <li class="nav-item{% if tab.url == page.url %}{{ " active" }}{% endif %}">
       <a href="{{ tab.url | relative_url }}" class="nav-link">
-        <i class="fa-fw {{ tab.icon }} mr-xl-3 unloaded"></i>
         {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
 
         <span>{{ site.data.locales[site.lang].tabs.[tab_name] | default: tab.title | upcase }}</span>
@@ -82,4 +85,5 @@
 
   </div> <!-- .sidebar-bottom -->
 
+{% endif %}
 </div><!-- #sidebar -->

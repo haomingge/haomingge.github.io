@@ -1,67 +1,30 @@
 /*
- * The syntax light mode typography colors
+ * The basic colors of the light mode, `typography.scss` derives the other ones from them
  */
 
 @mixin light-scheme {
-  /* Framework color */
-  --body-bg: #fafafa;
-  --mask-bg: #c1c3c5;
-  --main-bg: white;
-  --main-border-color: #f3f3f3;
+  --page: #f4f5f6;
+  --paper: #ffffff; /* the sheet of a post, and all kinds of boxes */
+  --plate: #e8ebed; /* behind small things, e.g. inline code */
+  --ink: #14171a; /* headings, and whatever is selected */
+  --line: #dadee1;
+  --line-strong: #bcc3c9;
+  --text-color: #2e3439;
+  --text-muted-color: #626a71;
+  --link-color: #1d5fae;
+  --link-underline-color: rgba(29, 95, 174, 0.35);
 
-  /* Common color */
-  --text-color: #34343c;
-  --text-muted-color: gray;
-  --heading-color: black;
-  --blockquote-border-color: #eeeeee;
-  --blockquote-text-color: #9a9a9a;
-  --link-color: #2a408e;
-  --link-underline-color: #dee2e6;
-  --button-bg: #ffffff;
-  --btn-border-color: #e9ecef;
-  --btn-backtotop-color: #686868;
-  --btn-backtotop-border-color: #f1f1f1;
-  --btn-box-shadow: #eaeaea;
-  --checkbox-color: #c5c5c5;
-  --checkbox-checked-color: #07a8f7;
-
-  /* Sidebar */
-  --sidebar-bg: #eeeeee;
-  --sidebar-muted-color: #a2a19f;
-  --sidebar-active-color: #424242;
-  --nav-cursor-color: #757575;
-  --sidebar-btn-bg: white;
-
-  /* Topbar */
-  --topbar-text-color: rgb(78, 78, 78);
-  --topbar-wrapper-bg: white;
-  --search-wrapper-bg: rgb(245, 245, 245, 0.5);
-  --search-wrapper-border-color: rgb(245, 245, 245);
-  --search-icon-color: #c2c6cc;
-  --input-focus-border-color: var(--btn-border-color);
-
-  /* Home page */
-  --post-list-text-color: dimgray;
-  --btn-patinator-text-color: #555555;
-  --btn-paginator-hover-color: var(--sidebar-bg);
-  --btn-paginator-border-color: var(--sidebar-bg);
-  --btn-text-color: #676666;
-  --pin-bg: #f5f5f5;
-  --pin-color: #999fa4;
+  /* The squared paper, the other backgrounds let it shine through */
+  --grid-line: rgba(26, 38, 50, 0.042);
+  --grid-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60.5 56v9M56 60.5h9' stroke='%231a2632' stroke-opacity='.2'/%3E%3C/svg%3E");
+  --main-bg: rgba(244, 245, 246, 0.62);
+  --sidebar-bg: rgba(255, 255, 255, 0.74);
+  --topbar-wrapper-bg: rgba(244, 245, 246, 0.84);
 
   /* Posts */
-  --btn-share-hover-color: var(--link-color);
-  --card-border-color: #f1f1f1;
-  --card-box-shadow: rgba(234, 234, 234, 0.76);
-  --label-color: #616161;
-  --relate-post-date: rgba(30, 55, 70, 0.4);
+  --checkbox-color: #c5c5c5;
+  --checkbox-checked-color: #07a8f7;
   --footnote-target-bg: lightcyan;
-  --tag-bg: rgba(0, 0, 0, 0.075);
-  --tag-border: #dee2e6;
-  --tag-shadow: var(--btn-border-color);
-  --tag-hover: rgb(222, 226, 230);
-  --tb-odd-bg: #fbfcfd;
-  --tb-border-color: #eaeaea;
   --preview-img-bg: radial-gradient(circle, rgb(255, 255, 255) 0%, rgb(249, 249, 249) 100%);
   --kbd-wrap-color: #bdbdbd;
   --kbd-text-color: var(--text-color);
@@ -79,14 +42,4 @@
   [class^="prompt-"] {
     --link-underline-color: rgb(219, 216, 216);
   }
-
-  /* Categories */
-  --card-header-bg: rgba(0, 0, 0, 0.03);
-  --categories-hover-bg: var(--btn-border-color);
-  --categories-icon-hover-color: darkslategray;
-
-  /* Archive */
-  --timeline-color: rgba(0, 0, 0, 0.075);
-  --timeline-node-bg: #c2c6cc;
-  --timeline-year-dot-color: #ffffff;
 } /* light-scheme */

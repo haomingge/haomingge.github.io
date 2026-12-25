@@ -59,7 +59,7 @@ google_analytics:
 
 # Prefer color scheme setting.
 #
-# Note: Keep empty will follow the system prefer color by default,
+# Note: Keep empty will use the light color scheme by default,
 # and there will be a toggle to switch the theme between dark and light
 # on the bottom left of the sidebar.
 #

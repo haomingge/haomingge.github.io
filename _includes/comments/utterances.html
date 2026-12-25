@@ -14,9 +14,7 @@
     const darkTheme = "github-dark";
     let initTheme = lightTheme;
 
-    if ($("html[data-mode=dark]").length > 0
-        || ($("html[data-mode]").length == 0
-            && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+    if ($("html[data-mode=dark]").length > 0) {
       initTheme = darkTheme;
     }
 

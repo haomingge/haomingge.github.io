@@ -1,0 +1,18 @@
+<!--
+  Small decorations around a festival, see `_sass/addon/festival.scss` and `assets/js/blocks.js`
+-->
+
+<script type="text/javascript">
+  {
+    /* name, first and last day (month * 100 + day) */
+    const festivals = [["christmas", 1220, 1231]];
+
+    const now = new Date();
+    const today = (now.getMonth() + 1) * 100 + now.getDate();
+    const festival = festivals.find(([, first, last]) => first <= today && today <= last);
+
+    if (festival) {
+      document.documentElement.setAttribute("data-festival", festival[0]);
+    }
+  }
+</script>

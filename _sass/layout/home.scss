@@ -1,19 +1,21 @@
 /*
-  Style for Homepage
+  Style for Homepage: a field of moving blocks, drawn by `assets/js/blocks.js`
 */
 
-@font-face {
-  /* Subset of Ma Shan Zheng (SIL OFL 1.1), only holds the glyphs of the greeting */
-  font-family: "Xmas Brush";
-  src: url("/assets/fonts/ma-shan-zheng-xmas.woff2") format("woff2");
-  font-display: swap;
-}
-
-/* the scene spans the whole area between topbar and footer */
 .home-scene {
   #main {
-    max-width: none;
-    padding: 0 !important;
+    background: none;
+  }
+
+  #topbar-wrapper {
+    border-color: transparent;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  #breadcrumb {
+    visibility: hidden;
   }
 
   footer div.d-flex {
@@ -21,58 +23,30 @@
   }
 }
 
-#xmas {
-  position: relative;
-  overflow: hidden;
-  margin-top: $topbar-height;
-  height: calc(100vh - #{$topbar-height} - #{$footer-height});
-  min-height: 26rem;
-  background: #16233f;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
+/* it fills the window: behind the topbar, and the footer as well */
+#blocks {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: -1;
+  height: calc(100% + #{$footer-height});
 
   canvas {
-    position: absolute;
-    top: 0;
-    left: 0;
+    display: block;
     width: 100%;
     height: 100%;
-  }
-
-  h1 {
-    position: absolute;
-    top: 6%;
-    left: 0;
-    right: 0;
-    margin: 0;
-    padding-left: 0.12em; /* balance the trailing letter-spacing */
-    text-align: center;
-    font-family: "Xmas Brush", STKaiti, KaiTi, serif;
-    font-size: clamp(2.75rem, 11vh, 6rem);
-    white-space: nowrap;
-    font-weight: 400;
-    line-height: 1.1;
-    letter-spacing: 0.12em;
-    color: #fff3dc;
-    text-shadow: 0 2px 18px rgba(12, 18, 40, 0.55);
-    pointer-events: none;
-    -webkit-user-select: none;
-    user-select: none;
   }
 }
 
 @media all and (max-width: 849px) {
-  #xmas {
-    margin-top: 0; /* `#main-wrapper` already keeps off the topbar */
+  .home-scene #main-wrapper {
+    padding-top: 0;
   }
 }
 
 @media all and (max-width: 576px) {
-  #xmas {
-    height: calc(100vh - #{$topbar-height} - #{$footer-height-mobile});
-
-    h1 {
-      font-size: 17vw; /* four glyphs in one line */
-    }
+  #blocks {
+    height: calc(100% + #{$footer-height-mobile});
   }
 }

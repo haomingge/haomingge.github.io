@@ -25,12 +25,11 @@ SimpleJekyllSearch({
   searchResultTemplate: '{{ result_elem | strip_newlines }}',
   noResultsText: '{{ not_found }}',
   templateMiddleware: function(prop, value, template) {
+    if (value === '') {
+      return value;
+    }
     if (prop === 'categories') {
-      if (value === '') {
-        return `${value}`;
-      } else {
-        return `<div class="mr-sm-4"><i class="far fa-folder fa-fw"></i>${value}</div>`;
-      }
+      return `<div class="mr-sm-4"><i class="far fa-folder fa-fw"></i>${value}</div>`;
     }
   }
 });

@@ -7,7 +7,7 @@
 %heading {
   color: var(--heading-color);
   font-weight: 400;
-  font-family: Lato, "Microsoft Yahei", sans-serif;
+  letter-spacing: -0.01em;
 }
 
 %section {
@@ -43,11 +43,6 @@
   }
 }
 
-%tag-hover {
-  background: var(--tag-hover);
-  transition: background 0.35s ease-in-out;
-}
-
 %table-cell {
   padding: 0.4rem 1rem;
   font-size: 95%;
@@ -55,8 +50,8 @@
 }
 
 %link-hover {
-  color: #d2603a !important;
-  border-bottom: 1px solid #d2603a;
+  color: var(--ink) !important;
+  border-bottom: 1px solid var(--ink);
   text-decoration: none;
 }
 
@@ -102,7 +97,7 @@
 }
 
 %sidebar-links {
-  color: rgba(117, 117, 117, 0.9);
+  color: var(--sidebar-muted-color);
   -webkit-user-select: none;
   -moz-user-select: none;
   user-select: none;
@@ -124,8 +119,26 @@
   padding-right: $val;
 }
 
-@mixin input-placeholder {
-  opacity: 0.6;
+/* a frame with four handles, like the one around a selected object in an editor */
+@mixin framed {
+  $handle: linear-gradient(var(--ink), var(--ink));
+
+  position: relative;
+  background: var(--paper);
+  box-shadow: 0 0 0 1px var(--line-strong);
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    bottom: -3px;
+    left: -3px;
+    background: $handle 0 0, $handle 100% 0, $handle 0 100%, $handle 100% 100%;
+    background-size: 5px 5px;
+    background-repeat: no-repeat;
+    pointer-events: none;
+  }
 }
 
 @mixin label($font-size: 1rem, $font-weight: 600, $color: var(--label-color)) {

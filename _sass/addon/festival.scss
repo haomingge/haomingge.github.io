@@ -1,0 +1,75 @@
+/*
+  Small things that show up around a festival, `_includes/festival.html` knows the dates
+*/
+
+@mixin picture($name, $width, $height) {
+  content: "";
+  position: absolute;
+  width: $width;
+  height: $height;
+  background: url("../img/festival/christmas/#{$name}.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+
+[data-festival="christmas"] {
+  #avatar::after {
+    @include picture("hat", 47px, 37px);
+
+    top: -19px;
+    left: 25px;
+    transform: rotate(-7deg);
+  }
+
+  /* two boxes at the bottom of the sidebar, below a long directory they stay in sight */
+  #sidebar::after {
+    content: "";
+    position: sticky;
+    bottom: 0;
+    order: 1;
+    flex: none;
+    width: 100%;
+    height: 58px;
+    margin-top: -58px;
+    background:
+      url("../img/festival/christmas/gift-red.svg") calc(100% - 4px) 4px / 56px 56px no-repeat,
+      url("../img/festival/christmas/gift-white.svg") 14px 22px / 36px 36px no-repeat;
+    pointer-events: none;
+  }
+
+  .reading #sidebar::after {
+    margin-top: auto;
+  }
+
+  #back-to-top::before {
+    @include picture("hat", 43px, 34px);
+
+    top: -23px;
+    left: -17px;
+    transform: rotate(-19deg);
+  }
+
+  #related-posts .card-deck {
+    position: relative;
+
+    &::before {
+      @include picture("gift-green", 44px, 44px);
+
+      top: -39px;
+      right: 26px;
+    }
+  }
+
+  .docs-group:first-of-type h2 {
+    position: relative;
+
+    &::before {
+      @include picture("tree", 86px, 58px);
+
+      right: 10px;
+      bottom: calc(50% - 8px);
+      background:
+        url("../img/festival/christmas/tree.svg") 0 0 / 44.6px 58px no-repeat,
+        url("../img/festival/christmas/gift-green.svg") 44px 24px / 34px 34px no-repeat;
+    }
+  }
+}

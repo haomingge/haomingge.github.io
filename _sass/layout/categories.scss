@@ -1,119 +1,153 @@
 /*
-  Style for Tab Categories
+  Style for Tab Categories, and for the directory beside a post
 */
 
-.categories {
-  margin-bottom: 2rem;
-  overflow: hidden; /* keep highlighted rows inside the rounded corners */
+/* one line for each category, sub-category and post, thin lines join them to a tree */
+.docs-group {
+  padding: 1rem 0 1.5rem;
+  scroll-margin-top: 6rem; /* the directory beside a post links to here */
 
-  i { /* fontawesome icons */
-    font-size: 86%;
-    color: gray;
-  }
-
-  details {
-    scroll-margin-top: calc(#{$topbar-height} + 1rem); /* posts link to here */
-
-    &[open] > summary {
-      .fa-folder {
-        display: none;
-      }
-
-      .fa-angle-right {
-        transform: rotate(90deg);
-      }
-    }
-
-    &:not([open]) > summary .fa-folder-open {
-      display: none;
-    }
-  }
-
-  summary { /* the whole row toggles the list below */
-    @extend %no-cursor;
-
+  #core-wrapper & h2 {
     display: flex;
     align-items: center;
-    padding: 0.75rem 12px 0.75rem 2rem;
-    cursor: pointer;
-    list-style: none;
-
-    &::-webkit-details-marker {
-      display: none;
-    }
-
-    &:focus-visible {
-      outline-offset: -3px;
-    }
-
-    &.card-header {
-      padding-left: 1.25rem;
-      border-bottom: none;
-      background-color: var(--card-header-bg);
-    }
-
-    .fa-angle-right {
-      width: 1.7rem;
-      margin-left: auto;
-      text-align: center;
-      transition: transform 0.25s ease;
-    }
-  }
-
-  .list-group-item {
-    padding: 0;
-    border-width: 1px 0 0; /* only between the rows */
-    border-radius: 0;
-  }
-
-  .posts {
     margin: 0;
-    padding: 0.45rem 1.25rem 0.45rem 2rem;
-    list-style: none;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 2rem;
+    letter-spacing: -0.02em;
 
-    li {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      padding: 0.3rem 0;
-    }
-
-    span {
-      flex-shrink: 0;
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
       margin-left: 1rem;
-    }
-  }
-
-  details > .posts {
-    padding-top: 0;
-    padding-bottom: 0.75rem;
-    padding-left: 3.8rem;
-  }
-} /* .categories */
-
-@media (hover: hover) { /* only works on desktop */
-  .categories summary:hover {
-    background-color: var(--categories-hover-bg);
-
-    .fa-angle-right {
-      color: var(--categories-icon-hover-color);
+      background: var(--line);
     }
   }
 }
 
-/* Lists unfold smoothly where the browser is able to, elsewhere they just snap */
-@media (prefers-reduced-motion: no-preference) {
-  .categories {
-    interpolate-size: allow-keywords;
+.docs-list {
+  position: relative;
+  margin-left: 5px;
 
-    details::details-content {
-      height: 0;
-      overflow: hidden;
-      transition: height 0.25s ease, content-visibility 0.25s allow-discrete;
-    }
+  &::before { /* the trunk */
+    content: "";
+    position: absolute;
+    top: -0.6rem;
+    bottom: 0;
+    left: 0;
+    width: 1px;
+    background: var(--line-strong);
+  }
 
-    details[open]::details-content {
-      height: auto;
+  &:last-child::before {
+    bottom: auto;
+    height: calc(0.6rem + 0.875rem); /* down to the last branch */
+  }
+
+  #core-wrapper & h3 {
+    position: relative;
+    margin: 0.6rem 0 0.2rem;
+    padding-left: 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.75rem;
+
+    &::before { /* the branch */
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 14px;
+      height: 1px;
+      background: var(--line-strong);
     }
+  }
+
+  > div {
+    margin-left: calc(1.5rem + 5px);
+    border-left: 1px solid var(--line);
+  }
+
+  a:not(.img-link) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-left: 0.6rem;
+    padding: 0.3rem 0.75rem 0.3rem 0.65rem;
+    border-bottom: none;
+    line-height: 1.5rem;
+    color: inherit;
+  }
+
+  time {
+    margin-left: 1.5rem;
+    font-family: $font-family-mono;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    color: var(--text-muted-color);
+  }
+}
+
+@media (hover: hover) {
+  .docs-list a:not(.img-link):hover {
+    @include framed;
+
+    border-bottom: none;
+  }
+}
+
+#docs-nav {
+  width: 100%;
+  padding: 0 0.75rem 2rem;
+
+  strong,
+  a {
+    display: block;
+    padding: 0.45rem 0.75rem;
+    font-size: 0.9rem;
+    line-height: 1.35rem;
+  }
+
+  strong {
+    margin: 1rem 0 0.6rem;
+    font-size: 1rem;
+    color: var(--sidebar-active-color);
+  }
+
+  a {
+    margin: 0.15rem 0.3rem;
+    scroll-margin: 5rem;
+
+    &[aria-current] {
+      @include framed;
+
+      color: var(--sidebar-active-color);
+      font-weight: 600;
+    }
+  }
+
+  .docs-back {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    margin: 0 -0.75rem;
+    padding: 1.1rem 1.5rem;
+    border-bottom: 1px solid var(--main-border-color);
+    background: var(--paper);
+    font-size: 1rem;
+    font-weight: 600;
+
+    i {
+      width: 1.25rem;
+    }
+  }
+}
+
+/* the sidebar is a drawer, make room for fingers */
+@media all and (max-width: 849px) {
+  #docs-nav a:not(.docs-back) {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
   }
 }

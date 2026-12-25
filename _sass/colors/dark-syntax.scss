@@ -3,13 +3,13 @@
  */
 
 @mixin dark-syntax {
-  --highlight-bg-color: #252525;
-  --highlighter-rouge-color: #de6b18;
-  --highlight-lineno-color: #6c6c6d;
-  --inline-code-bg: #272822;
-  --code-header-text-color: #6a6a6a;
-  --code-header-muted-color: rgb(60, 60, 60);
-  --code-header-icon-color: rgb(86, 86, 86);
+  --highlight-bg-color: #121417;
+  --highlighter-rouge-color: var(--ink);
+  --highlight-lineno-color: #6d747a;
+  --inline-code-bg: var(--plate);
+  --code-header-text-color: var(--text-muted-color);
+  --code-header-muted-color: var(--line-strong);
+  --code-header-icon-color: var(--text-muted-color);
   --clipboard-checked-color: #2bcc2b;
   --filepath-text-color: #bdbdbd;
 
@@ -23,17 +23,17 @@
 
   .highlight pre { background-color: var(--highlight-bg-color); }
   .highlight .hll { background-color: var(--highlight-bg-color); }
-  .highlight .c { color: #75715e; } /* Comment */
+  .highlight .c { color: #8a9298; } /* Comment */
   .highlight .err { color: #960050; background-color: #1e0010; } /* Error */
   .highlight .k { color: #66d9ef; } /* Keyword */
   .highlight .l { color: #ae81ff; } /* Literal */
   .highlight .n { color: #f8f8f2; } /* Name */
   .highlight .o { color: #f92672; } /* Operator */
   .highlight .p { color: #f8f8f2; } /* Punctuation */
-  .highlight .cm { color: #75715e; } /* Comment.Multiline */
-  .highlight .cp { color: #75715e; } /* Comment.Preproc */
-  .highlight .c1 { color: #75715e; } /* Comment.Single */
-  .highlight .cs { color: #75715e; } /* Comment.Special */
+  .highlight .cm { color: #8a9298; } /* Comment.Multiline */
+  .highlight .cp { color: #8a9298; } /* Comment.Preproc */
+  .highlight .c1 { color: #8a9298; } /* Comment.Single */
+  .highlight .cs { color: #8a9298; } /* Comment.Special */
   .highlight .ge { color: inherit; font-style: italic; } /* Generic.Emph */
   .highlight .gs { font-weight: bold; } /* Generic.Strong */
   .highlight .kc { color: #66d9ef; } /* Keyword.Constant */

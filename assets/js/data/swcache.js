@@ -40,8 +40,6 @@ const allowedDomains = [
         '{{ site.img_cdn | split: '//' | last | split: '/' | first }}',
     {% endif %}
 
-    'fonts.gstatic.com',
-    'fonts.googleapis.com',
     'cdn.jsdelivr.net',
     'polyfill.io'
 ];

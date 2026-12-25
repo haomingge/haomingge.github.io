@@ -1,0 +1,27 @@
+<!--
+  All the posts of the same sub-category, they stay beside the post that is being read
+-->
+
+{% assign category = page.categories[0] %}
+{% assign sub_category = page.categories[1] %}
+{% assign docs_name = site.data.locales[site.lang].tabs.categories %}
+
+<nav id="docs-nav" aria-label="{{ docs_name }}">
+  <a class="docs-back" href="{{ '/categories/' | relative_url }}
+    {%- if category %}#{{ 'c-' | append: category | slugify: 'raw' | url_encode }}{% endif %}"><i class="fas fa-angle-left"></i>{{ docs_name }}</a>
+
+  {% if category %}
+    <strong>{{ category }}{% if sub_category %} › {{ sub_category }}{% endif %}</strong>
+  {% endif %}
+
+  {% for post in site.posts %}
+    {% if post.categories[0] == category and post.categories[1] == sub_category %}
+      <a href="{{ post.url | relative_url }}"{% if post.url == page.url %} aria-current="page"{% endif %}>{{- post.title -}}</a>
+    {% endif %}
+  {% endfor %}
+</nav>
+
+<script type="text/javascript">
+  /* the list may be longer than the window */
+  document.querySelector("#docs-nav [aria-current]").scrollIntoView({ block: "nearest" });
+</script>
