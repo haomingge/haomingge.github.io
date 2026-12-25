@@ -87,23 +87,33 @@ layout: page
       <ul class="list-group">
         {% for sub_category in sub_categories %}
         <li class="list-group-item">
-          <i class="far fa-folder fa-fw"></i>
+          {% assign sub_posts = posts_of_category | where_exp: "item", "item.categories[1] == sub_category" %}
+          <details class="sub-category">
+            <summary>
+              <i class="far fa-folder fa-fw"></i>
+              <span class="ml-1 mr-2">{{ sub_category }}</span>
+              <span class="text-muted small font-weight-light">
+                {{ sub_posts.size }}
 
-          {% capture _sub_ctg_url %}/categories/{{ sub_category | slugify | url_encode }}/{% endcapture %}
-          <a href="{{ _sub_ctg_url | relative_url }}" class="ml-1 mr-2">{{ sub_category }}</a>
-
-          {% assign posts_size = site.categories[sub_category] | size %}
-          <span class="text-muted small font-weight-light">
-            {{ posts_size }}
-
-            {% if posts_size > 1 %}
-              {{ site.data.locales[site.lang].categories.post_measure.plural
-                | default: site.data.locales[site.lang].categories.post_measure }}
-            {% else %}
-              {{ site.data.locales[site.lang].categories.post_measure.singular
-                | default: site.data.locales[site.lang].categories.post_measure }}
-            {% endif %}
-          </span>
+                {% if sub_posts.size > 1 %}
+                  {{ site.data.locales[site.lang].categories.post_measure.plural
+                    | default: site.data.locales[site.lang].categories.post_measure }}
+                {% else %}
+                  {{ site.data.locales[site.lang].categories.post_measure.singular
+                    | default: site.data.locales[site.lang].categories.post_measure }}
+                {% endif %}
+              </span>
+              <i class="fas fa-fw fa-angle-right"></i>
+            </summary>
+            <ul>
+              {% for post in sub_posts %}
+              <li>
+                <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+                <span class="text-muted small">{{ post.date | date: site.data.locales[site.lang].df.post.strftime }}</span>
+              </li>
+              {% endfor %}
+            </ul>
+          </details>
         </li>
         {% endfor %}
       </ul>

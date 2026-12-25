@@ -22,11 +22,54 @@
   .list-group-item {
     border-left: none;
     border-right: none;
-    padding-left: 2rem;
+    padding: 0;
 
     &:first-child {
       border-top-left-radius: 0;
       border-top-right-radius: 0;
+    }
+  }
+
+  .sub-category {
+    summary {
+      display: flex;
+      align-items: center;
+      padding: 0.75rem 12px 0.75rem 2rem;
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      .fa-angle-right {
+        width: 1.7rem;
+        margin-left: auto;
+        text-align: center;
+        transition: transform 0.2s ease;
+      }
+    }
+
+    &[open] .fa-angle-right {
+      transform: rotate(90deg);
+    }
+
+    ul {
+      margin: 0;
+      padding: 0 1.25rem 0.75rem 3.8rem;
+      list-style: none;
+    }
+
+    li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 0.3rem 0;
+
+      > span {
+        flex-shrink: 0;
+        margin-left: 1rem;
+      }
     }
   }
 } /* .categories */
@@ -55,6 +98,7 @@
 }
 
 @media (hover: hover) { /* only works on desktop */
+  .sub-category summary:hover,
   .category-trigger:hover {
     background-color: var(--categories-hover-bg);
   }
