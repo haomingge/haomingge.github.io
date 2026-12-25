@@ -267,6 +267,8 @@ img[data-src] {
   a {
     &:hover {
       @extend %link-hover;
+
+      margin-bottom: -1px; /* Avoid jumping */
     }
 
     @extend %no-bottom-border;
@@ -557,10 +559,6 @@ img[data-src] {
   color: rgb(206, 196, 196);
   pointer-events: auto;
   cursor: not-allowed;
-}
-
-.hide-border-bottom {
-  border-bottom: none !important;
 }
 
 .input-focus {

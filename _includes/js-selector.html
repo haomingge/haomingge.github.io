@@ -24,9 +24,7 @@
 
 {% if page.layout == 'home'
     or page.layout == 'post'
-    or page.layout == 'archives'
-    or page.layout == 'category'
-    or page.layout == 'tag' %}
+    or page.layout == 'archives' %}
 
   {% assign locale = site.lang | split: '-' | first %}
 
@@ -42,13 +40,10 @@
 {% endif %}
 
 {% if page.layout == 'home'
-    or page.layout == 'categories'
     or page.layout == 'post'
     or page.layout == 'page' %}
   {% assign type = page.layout %}
-{% elsif page.layout == 'archives'
-    or page.layout == 'category'
-    or page.layout == 'tag' %}
+{% elsif page.layout == 'archives' %}
   {% assign type = "misc" %}
 {% else %}
   {% assign type = "commons" %}

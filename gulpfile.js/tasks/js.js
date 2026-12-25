@@ -53,14 +53,6 @@ const postJs = () => {
   );
 };
 
-const categoriesJs = () => {
-  return concatJs([
-      `${JS_SRC}/commons/*.js`,
-      `${JS_SRC}/utils/category-collapse.js`
-    ], 'categories'
-  );
-};
-
 const pageJs = () => {
   return concatJs([
       `${JS_SRC}/commons/*.js`,
@@ -85,7 +77,7 @@ const pvreportJs = () => {
 };
 
 const buildJs = parallel(
-  commonsJs, homeJs, postJs, categoriesJs, pageJs, miscJs, pvreportJs);
+  commonsJs, homeJs, postJs, pageJs, miscJs, pvreportJs);
 
 exports.build = series(buildJs, minifyJs);
 

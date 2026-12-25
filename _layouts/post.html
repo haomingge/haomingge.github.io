@@ -106,8 +106,13 @@ tail_includes:
   {% if page.categories.size > 0 %}
   <div class="post-meta mb-3">
     <i class="far fa-folder-open fa-fw mr-1"></i>
+    {% assign anchor = "c" %}
     {% for category in page.categories %}
-      <a href='{{ site.baseurl }}/categories/{{ category | slugify | url_encode }}/'>{{ category }}</a>
+      <!-- the page of categories is only nested two levels deep -->
+      {% if forloop.index <= 2 %}
+        {% assign anchor = anchor | append: "-" | append: category %}
+      {% endif %}
+      <a href="{{ '/categories/' | relative_url }}#{{ anchor | slugify: 'raw' | url_encode }}">{{ category }}</a>
       {%- unless forloop.last -%}, {%- endunless -%}
     {% endfor %}
   </div>

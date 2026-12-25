@@ -1,128 +1,78 @@
 ---
 layout: page
-# All the Categories of posts
+# All the posts, folded up by their first and second category
 ---
 
-{% assign HEAD_PREFIX = "h_" %}
-{% assign LIST_PREFIX = "l_" %}
+{% assign labels = site.data.locales[site.lang].categories %}
 
-{% assign group_index = 0 %}
+{% assign groups = site.posts
+    | group_by_exp: "post", "post.categories[0]"
+    | where_exp: "group", "group.name"
+    | sort: "name" %}
 
-{% assign sort_categories = site.categories | sort %}
+{% for group in groups %}
+  {% assign group_id = "c-" | append: group.name %}
 
-{% for category in sort_categories %}
-  {% assign category_name = category | first %}
-  {% assign posts_of_category = category | last %}
-  {% assign first_post = posts_of_category | first %}
-
-  {% if category_name == first_post.categories[0] %}
-    {% assign sub_categories = "" | split: "" %}
-
-    {% for post in posts_of_category %}
-      {% assign second_category = post.categories[1] %}
-      {% if second_category %}
-        {% unless sub_categories contains second_category %}
-          {% assign sub_categories = sub_categories | push: second_category %}
-        {% endunless %}
-      {% endif %}
-    {% endfor %}
-
-    {% assign sub_categories = sub_categories | sort %}
-    {% assign sub_categories_size = sub_categories | size %}
+  <!-- posts without a second category end up in the last, nameless group -->
+  {% assign sub_groups = group.items | group_by_exp: "post", "post.categories[1]" | sort: "name", "last" %}
+  {% assign folders = sub_groups | where_exp: "sub", "sub.name" %}
 
   <div class="card categories">
-    <!-- top-category -->
-    <div id="{{ HEAD_PREFIX }}{{ group_index }}"
-      class="card-header d-flex justify-content-between hide-border-bottom">
-      <span>
-        <i class="far fa-folder{% if sub_categories_size > 0 %}-open{% endif %} fa-fw"></i>
-
-        {% capture _category_url %}/categories/{{ category_name | slugify | url_encode }}/{% endcapture %}
-        <a href="{{ _category_url | relative_url }}" class="ml-1 mr-2">{{ category_name }}</a>
-
-        <!-- content count -->
-        {% assign top_posts_size = site.categories[category_name] | size %}
+    <details id="{{ group_id | slugify: 'raw' | escape }}" open>
+      <summary class="card-header">
+        <i class="far fa-folder fa-fw"></i>
+        <i class="far fa-folder-open fa-fw"></i>
+        <span class="ml-1 mr-2">{{ group.name }}</span>
         <span class="text-muted small font-weight-light">
-          {% if sub_categories_size > 0 %}
-            {{ sub_categories_size }}
-            {% if sub_categories_size > 1 %}
-              {{ site.data.locales[site.lang].categories.category_measure.plural
-                | default: site.data.locales[site.lang].categories.category_measure }}
-            {% else %}
-              {{ site.data.locales[site.lang].categories.category_measure.singular
-                | default: site.data.locales[site.lang].categories.category_measure }}
-            {% endif %},
+          {% if folders.size > 0 %}
+            {% include measure.html count=folders.size unit=labels.category_measure %} ·
           {% endif %}
-
-          {{ top_posts_size }}
-
-          {% if top_posts_size > 1 %}
-            {{ site.data.locales[site.lang].categories.post_measure.plural
-              | default: site.data.locales[site.lang].categories.post_measure }}
-          {% else %}
-            {{ site.data.locales[site.lang].categories.post_measure.singular
-              | default: site.data.locales[site.lang].categories.post_measure }}
-          {% endif %}
+          {% include measure.html count=group.size unit=labels.post_measure %}
         </span>
-      </span>
-
-      <!-- arrow -->
-      {% if sub_categories_size > 0%}
-      <a href="#{{ LIST_PREFIX }}{{ group_index }}" data-toggle="collapse"
-        aria-expanded="true" aria-label="{{ HEAD_PREFIX }}{{ group_index }}-trigger"
-        class="category-trigger hide-border-bottom">
-        <i class="fas fa-fw fa-angle-down"></i>
-      </a>
-      {% else %}
-      <span data-toggle="collapse" class="category-trigger hide-border-bottom disabled">
         <i class="fas fa-fw fa-angle-right"></i>
-      </span>
-      {% endif %}
+      </summary>
 
-    </div> <!-- .card-header -->
-
-    <!-- Sub-categories -->
-    {% if sub_categories_size > 0 %}
-    <div id="{{ LIST_PREFIX }}{{ group_index }}" class="collapse show" aria-expanded="true">
       <ul class="list-group">
-        {% for sub_category in sub_categories %}
+        {% for sub in sub_groups %}
         <li class="list-group-item">
-          {% assign sub_posts = posts_of_category | where_exp: "item", "item.categories[1] == sub_category" %}
-          <details class="sub-category">
+          {% if sub.name %}
+          <details id="{{ group_id | append: '-' | append: sub.name | slugify: 'raw' | escape }}">
             <summary>
               <i class="far fa-folder fa-fw"></i>
-              <span class="ml-1 mr-2">{{ sub_category }}</span>
+              <i class="far fa-folder-open fa-fw"></i>
+              <span class="ml-1 mr-2">{{ sub.name }}</span>
               <span class="text-muted small font-weight-light">
-                {{ sub_posts.size }}
-
-                {% if sub_posts.size > 1 %}
-                  {{ site.data.locales[site.lang].categories.post_measure.plural
-                    | default: site.data.locales[site.lang].categories.post_measure }}
-                {% else %}
-                  {{ site.data.locales[site.lang].categories.post_measure.singular
-                    | default: site.data.locales[site.lang].categories.post_measure }}
-                {% endif %}
+                {% include measure.html count=sub.size unit=labels.post_measure %}
               </span>
               <i class="fas fa-fw fa-angle-right"></i>
             </summary>
-            <ul>
-              {% for post in sub_posts %}
+          {% endif %}
+
+            <ul class="posts">
+              {% for post in sub.items %}
               <li>
                 <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
                 <span class="text-muted small">{{ post.date | date: site.data.locales[site.lang].df.post.strftime }}</span>
               </li>
               {% endfor %}
             </ul>
+
+          {% if sub.name %}
           </details>
+          {% endif %}
         </li>
         {% endfor %}
       </ul>
-    </div>
-    {% endif %}
-
+    </details>
   </div> <!-- .card -->
-
-    {% assign group_index = group_index | plus: 1 %}
-
-  {% endif %}
 {% endfor %}
+
+<script>
+  /* unfold the category that a post links to */
+  {
+    const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) {
+      target.open = true;
+    }
+  }
+</script>

@@ -18,9 +18,16 @@
 
         {% if forloop.first %}
           <span>
-            <a href="{{ '/' | relative_url }}">
-              {{ site.data.locales[site.lang].tabs.home | capitalize }}
-            </a>
+            {% if page.layout == 'post' %}
+              <!-- posts are listed in the tab of categories, not on the home page -->
+              <a href="{{ '/categories/' | relative_url }}">
+                {{ site.data.locales[site.lang].tabs.categories | capitalize }}
+              </a>
+            {% else %}
+              <a href="{{ '/' | relative_url }}">
+                {{ site.data.locales[site.lang].tabs.home | capitalize }}
+              </a>
+            {% endif %}
           </span>
 
         {% elsif forloop.last %}
@@ -31,12 +38,6 @@
             <span>{{ page.title }}</span>
           {% endif %}
 
-        {% elsif page.layout == 'category' or page.layout == 'tag' %}
-          <span>
-            <a href="{{ item | relative_url }}">
-              {{ site.data.locales[site.lang].tabs[item] | default: page.title }}
-            </a>
-          </span>
         {% endif %}
 
       {% endfor %}

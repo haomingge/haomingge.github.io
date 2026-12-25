@@ -2,109 +2,118 @@
   Style for Tab Categories
 */
 
-%category-icon-color {
-  color: gray;
-}
-
 .categories {
   margin-bottom: 2rem;
+  overflow: hidden; /* keep highlighted rows inside the rounded corners */
 
-  .card-header {
-    padding-right: 12px;
+  i { /* fontawesome icons */
+    font-size: 86%;
+    color: gray;
   }
 
-  i {
-    @extend %category-icon-color;
+  details {
+    scroll-margin-top: calc(#{$topbar-height} + 1rem); /* posts link to here */
 
-    font-size: 86%; /* fontawesome icons */
-  }
-
-  .list-group-item {
-    border-left: none;
-    border-right: none;
-    padding: 0;
-
-    &:first-child {
-      border-top-left-radius: 0;
-      border-top-right-radius: 0;
-    }
-  }
-
-  .sub-category {
-    summary {
-      display: flex;
-      align-items: center;
-      padding: 0.75rem 12px 0.75rem 2rem;
-      cursor: pointer;
-      list-style: none;
-
-      &::-webkit-details-marker {
+    &[open] > summary {
+      .fa-folder {
         display: none;
       }
 
       .fa-angle-right {
-        width: 1.7rem;
-        margin-left: auto;
-        text-align: center;
-        transition: transform 0.2s ease;
+        transform: rotate(90deg);
       }
     }
 
-    &[open] .fa-angle-right {
-      transform: rotate(90deg);
+    &:not([open]) > summary .fa-folder-open {
+      display: none;
+    }
+  }
+
+  summary { /* the whole row toggles the list below */
+    @extend %no-cursor;
+
+    display: flex;
+    align-items: center;
+    padding: 0.75rem 12px 0.75rem 2rem;
+    cursor: pointer;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
     }
 
-    ul {
-      margin: 0;
-      padding: 0 1.25rem 0.75rem 3.8rem;
-      list-style: none;
+    &:focus-visible {
+      outline-offset: -3px;
     }
+
+    &.card-header {
+      padding-left: 1.25rem;
+      border-bottom: none;
+      background-color: var(--card-header-bg);
+    }
+
+    .fa-angle-right {
+      width: 1.7rem;
+      margin-left: auto;
+      text-align: center;
+      transition: transform 0.25s ease;
+    }
+  }
+
+  .list-group-item {
+    padding: 0;
+    border-width: 1px 0 0; /* only between the rows */
+    border-radius: 0;
+  }
+
+  .posts {
+    margin: 0;
+    padding: 0.45rem 1.25rem 0.45rem 2rem;
+    list-style: none;
 
     li {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       padding: 0.3rem 0;
-
-      > span {
-        flex-shrink: 0;
-        margin-left: 1rem;
-      }
     }
+
+    span {
+      flex-shrink: 0;
+      margin-left: 1rem;
+    }
+  }
+
+  details > .posts {
+    padding-top: 0;
+    padding-bottom: 0.75rem;
+    padding-left: 3.8rem;
   }
 } /* .categories */
 
-.category-trigger {
-  width: 1.7rem;
-  height: 1.7rem;
-  border-radius: 50%;
-  text-align: center;
-  color: #6c757d !important;
+@media (hover: hover) { /* only works on desktop */
+  .categories summary:hover {
+    background-color: var(--categories-hover-bg);
 
-  i {
-    position: relative;
-    height: 0.7rem;
-    width: 1rem;
-    transition: -webkit-transform 300ms ease;
-    transition: transform 300ms ease;
-    transition: transform 300ms ease, -webkit-transform 300ms ease;
-  }
-
-  &:hover {
-    i {
+    .fa-angle-right {
       color: var(--categories-icon-hover-color);
     }
   }
 }
 
-@media (hover: hover) { /* only works on desktop */
-  .sub-category summary:hover,
-  .category-trigger:hover {
-    background-color: var(--categories-hover-bg);
-  }
-}
+/* Lists unfold smoothly where the browser is able to, elsewhere they just snap */
+@media (prefers-reduced-motion: no-preference) {
+  .categories {
+    interpolate-size: allow-keywords;
 
-.rotate {
-  -webkit-transform: rotate(-90deg);
-  transform: rotate(-90deg);
+    details::details-content {
+      height: 0;
+      overflow: hidden;
+      transition: height 0.25s ease, content-visibility 0.25s allow-discrete;
+    }
+
+    details[open]::details-content {
+      height: auto;
+    }
+  }
 }
