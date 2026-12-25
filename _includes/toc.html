@@ -13,4 +13,15 @@
   <div class="panel-heading pl-3 pt-2 mb-2">{{- site.data.locales[site.lang].panel.toc -}}</div>
   <nav id="toc" data-toggle="toc"></nav>
 </div>
+
+<script type="text/javascript">
+  /* mark the current heading, this must not start before BS-toc has filled the list */
+  $(() => {
+    /* "#1-title" is not a valid selector, the digit has to be escaped */
+    $("#toc a[href^='#']").each((_, link) => {
+      link.dataset.target = "#" + CSS.escape(link.getAttribute("href").slice(1));
+    });
+    $("body").scrollspy({ target: "#toc", offset: 90 });
+  });
+</script>
 {% endif %}
