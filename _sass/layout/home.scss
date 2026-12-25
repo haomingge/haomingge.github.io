@@ -3,6 +3,17 @@
 */
 
 .home-scene {
+  /* quick clicks and taps are waves: they select no text and do not zoom */
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+
+  input,
+  #search-results {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
   #main {
     background: none;
   }
