@@ -1,0 +1,205 @@
+<!--
+  The mouse on the squared paper: the squares on its way light up, a click makes a wave on the paper,
+  and a few small blocks jump out of it. When the click opens another page, they go on there.
+-->
+
+<script type="text/javascript">
+(() => {
+  const SIDE = 24; /* px, a square of the paper, see `body::before` */
+  const LIFE = 0.95, RING = 0.62; /* seconds: the blocks and the wave of a click */
+  const ROOM = [170, 150, 210]; /* px around a click for its blocks: to both sides, above, below */
+  const PULL = 900; /* px/s², down */
+  /* the colors of the blocks: a face in the shade, a face in the light, a ribbon */
+  const GRAY = [[138, 148, 157], [236, 239, 241]], INK = [[12, 14, 16], [84, 93, 101]];
+  const NIGHT = [[70, 78, 85], [168, 176, 183]], WHITE = [[150, 158, 165], [255, 255, 255]];
+  const GIFTS = {
+    christmas: [[[168, 44, 52], [236, 104, 106], [246, 228, 190]], [[38, 112, 80], [98, 186, 146], [246, 228, 190]]]
+  };
+
+  const root = document.documentElement;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const add = (tag, name, parent) => {
+    const e = document.createElement(tag);
+    e.className = name;
+    e.setAttribute("aria-hidden", "true");
+    return parent.appendChild(e);
+  };
+  const paper = add("canvas", "squares", document.body); /* a pixel of it is a square */
+  const front = add("div", "sparks", document.body);
+  const sheet = paper.getContext("2d");
+  let cols, rows, left, top;
+  let image, heat; /* heat: how much the mouse has left on a square */
+  let bursts = []; /* the clicks: { x, y, big, seed, age, canvas, ratio, blocks } */
+  let pointer = null, touch = null;
+  let last = 0, running = false;
+
+  const mix = (a, b, v) => a.map((c, n) => Math.round(c + (b[n] - c) * v));
+  const chance = seed => () => { /* the same numbers for the same seed */
+    seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+
+  /* the squares lie exactly on those of the paper */
+  function fit() {
+    left = (parseFloat(getComputedStyle(root).getPropertyValue("--sidebar-width")) - 1) % SIDE - SIDE;
+    top = 47 % SIDE - SIDE;
+    cols = Math.ceil((window.innerWidth - left) / SIDE);
+    rows = Math.ceil((window.innerHeight - top) / SIDE);
+    paper.width = cols;
+    paper.height = rows;
+    paper.style.cssText = `left: ${left}px; top: ${top}px; width: ${cols * SIDE}px; height: ${rows * SIDE}px`;
+    image = sheet.createImageData(cols, rows);
+    heat = new Float32Array(cols * rows);
+  }
+
+  function warm(x, y) {
+    const i = Math.floor((x - left) / SIDE), j = Math.floor((y - top) / SIDE);
+    if (i >= 0 && j >= 0 && i < cols && j < rows) heat[j * cols + i] = 1;
+  }
+
+  /* a block tumbles: `e` is half of its edge, it is turned by `w` around an axis */
+  function block(g, x, y, e, [a, b, c], w, [shade, light, ribbon]) {
+    const s = Math.sin(w), q = Math.cos(w), k = 1 - q;
+    const X = [q + a * a * k, b * a * k + c * s, c * a * k - b * s];
+    const Y = [a * b * k - c * s, q + b * b * k, c * b * k + a * s];
+    const Z = [a * c * k + b * s, b * c * k - a * s, q + c * c * k];
+    const quad = (n, u, v, f, p, r) => {
+      g.beginPath();
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([i, j]) => g.lineTo(
+        x + e * (n[0] * f + u[0] * i * p + v[0] * j * r), y + e * (n[1] * f + u[1] * i * p + v[1] * j * r)
+      ));
+      g.closePath();
+      g.fill();
+    };
+    [[X, Y, Z], [Y, Z, X], [Z, X, Y]].forEach(([n, u, v]) => {
+      const f = n[2] < 0 ? -1 : 1; /* of two opposite faces, one can be seen */
+      const lit = Math.max(0, f * (n[2] * 0.53 - n[0] * 0.38 - n[1] * 0.76) * 0.72 + 0.28);
+      g.fillStyle = `rgb(${mix(shade, light, lit)})`;
+      quad(n, u, v, f, 1.03, 1.03);
+      if (!ribbon) return;
+      g.fillStyle = `rgb(${mix(shade, ribbon, 0.45 + lit * 0.55)})`;
+      quad(n, u, v, f, 1.03, 0.22);
+      quad(n, u, v, f, 0.22, 1.03);
+    });
+  }
+
+  function burst({ x, y, big, seed, age }) {
+    const random = chance(seed), night = root.dataset.mode === "dark", gifts = GIFTS[root.dataset.festival] || [];
+    const blocks = [];
+    for (let i = 0; i < 11; i++) {
+      const axis = [random() - 0.5, random() - 0.5, random() - 0.5], long = Math.hypot(...axis) || 1;
+      blocks.push({
+        vx: ((i + random()) / 11 - 0.5) * 680, /* they are thrown to all sides, and on top of their way when the page changes */
+        vy: -PULL * (0.24 + 0.2 * random()),
+        e: 2.8 + 4 * random() ** 1.5, axis: axis.map(v => v / long), w: random() * 6, turn: (4 + 7 * random()) * (random() < 0.5 ? -1 : 1),
+        life: LIFE * (0.72 + 0.28 * random()),
+        color: gifts[i % 4 === 1 ? (i >> 2) % gifts.length : -1] || (i % 3 ? night ? NIGHT : GRAY : night ? WHITE : INK)
+      });
+      if (blocks[i].color[2]) blocks[i].e = 5.4 + 1.8 * random();
+    }
+    const ratio = Math.min(window.devicePixelRatio || 1, 2) * big, canvas = add("canvas", "", front);
+    canvas.width = ROOM[0] * 2 * ratio;
+    canvas.height = (ROOM[1] + ROOM[2]) * ratio;
+    canvas.style.cssText = `left: ${x - ROOM[0] * big}px; top: ${y - ROOM[1] * big}px; width: ${ROOM[0] * 2 * big}px; height: ${(ROOM[1] + ROOM[2]) * big}px`;
+    bursts.push({ x, y, big, seed, age, canvas, ratio, blocks });
+    if (bursts.length > 6) bursts.shift().canvas.remove();
+    run();
+  }
+
+  function throwBlocks({ age, canvas, ratio, blocks }) {
+    const g = canvas.getContext("2d");
+    g.setTransform(ratio, 0, 0, ratio, 0, 0);
+    g.clearRect(0, 0, ROOM[0] * 2, ROOM[1] + ROOM[2]);
+    for (const b of blocks) {
+      const t = age / b.life;
+      if (t >= 1) continue;
+      const far = (1 - Math.exp(-3 * age)) / 3, size = Math.min(1, age / 0.05) * (t < 0.55 ? 1 : 1 - ((t - 0.55) / 0.45) ** 2);
+      block(g, ROOM[0] + b.vx * far, ROOM[1] + b.vy * age + PULL / 2 * age * age, b.e * size, b.axis, b.w + b.turn * far * 2.4, b.color);
+    }
+  }
+
+  function frame(now) {
+    const dt = Math.min(0.05, Math.max(0, now - last) / 1000); /* no jump after a break */
+    last = now;
+    bursts = bursts.filter(b => (b.age += dt) < LIFE || b.canvas.remove());
+
+    const [red, green, blue] = root.dataset.mode === "dark" ? [239, 241, 243] : [20, 23, 26], dots = image.data;
+    const cool = Math.exp(-dt / 0.22);
+    const rings = bursts.filter(b => b.age < RING).map(b => ({
+      x: (b.x - left) / SIDE - 0.5, y: (b.y - top) / SIDE - 0.5, r: 9.6 * (1 - Math.exp(-3.4 * b.age)), v: 0.9 * (1 - b.age / RING)
+    }));
+    let lit = false;
+    for (let j = 0, c = 0; j < rows; j++) {
+      for (let i = 0; i < cols; i++, c++) {
+        if (heat[c]) heat[c] = heat[c] < 0.02 ? 0 : heat[c] * cool;
+        let v = heat[c];
+        for (const { x, y, r, v: force } of rings) {
+          v += force * Math.max(0, 1 - Math.abs(Math.sqrt((i - x) ** 2 + (j - y) ** 2) - r) / 1.25);
+        }
+        lit = lit || v > 0;
+        dots[c * 4] = red;
+        dots[c * 4 + 1] = green;
+        dots[c * 4 + 2] = blue;
+        dots[c * 4 + 3] = v * 255; /* 255 is the limit */
+      }
+    }
+    sheet.putImageData(image, 0, 0);
+    bursts.forEach(throwBlocks);
+
+    running = lit || bursts.length > 0;
+    if (running) requestAnimationFrame(frame);
+  }
+
+  function run() {
+    if (running) return;
+    running = true;
+    last = performance.now();
+    requestAnimationFrame(frame);
+  }
+
+  fit();
+  window.addEventListener("resize", fit);
+  document.addEventListener("pointermove", e => {
+    if (e.pointerType !== "mouse" || still.matches) return;
+    const { clientX: x, clientY: y } = e, from = pointer || { x, y };
+    const steps = Math.ceil(Math.hypot(x - from.x, y - from.y) / 8);
+    for (let n = 1; n <= steps; n++) warm(from.x + (x - from.x) * n / steps, from.y + (y - from.y) * n / steps);
+    pointer = { x, y };
+    if (steps) run();
+  }, { passive: true });
+  root.addEventListener("mouseleave", () => { pointer = null; });
+
+  /* a finger may be about to scroll, it has to go up again at the same place */
+  const click = ({ clientX: x, clientY: y, target }) => {
+    burst({ x, y, big: target.closest(".home-scene #main-wrapper") ? 1.6 : 1, seed: Math.random() * 1e9 | 0, age: 0 });
+  };
+  document.addEventListener("pointerdown", e => {
+    if (e.button || !e.isPrimary || e.clientX >= root.clientWidth || still.matches) return; /* the last but one: on the scrollbar */
+    if (e.pointerType === "mouse") click(e);
+    else touch = e;
+  }, true);
+  document.addEventListener("pointerup", e => {
+    if (touch && e.isPrimary && Math.hypot(e.clientX - touch.clientX, e.clientY - touch.clientY) < 12 && e.timeStamp - touch.timeStamp < 500) click(e);
+    if (e.isPrimary) touch = null;
+  }, true);
+
+  /* over to the next page */
+  const store = "sparks";
+  window.addEventListener("pagehide", () => {
+    if (!bursts.length) return;
+    try {
+      sessionStorage.setItem(store, JSON.stringify({ time: Date.now(), bursts: bursts.map(({ x, y, big, seed, age }) => ({ x, y, big, seed, age })) }));
+    } catch (e) { /* not allowed */ }
+  });
+  try {
+    const { time, bursts: flying } = JSON.parse(sessionStorage.getItem(store));
+    sessionStorage.removeItem(store);
+    if (Date.now() - time < 1500 && !still.matches) flying.forEach(burst);
+  } catch (e) { /* nothing there */ }
+  window.addEventListener("pageshow", e => { /* the browser has kept the page as it was left */
+    if (e.persisted) bursts.forEach(b => { b.age = LIFE; });
+  });
+})();
+</script>

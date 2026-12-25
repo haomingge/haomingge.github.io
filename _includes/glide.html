@@ -14,7 +14,7 @@
   const LONG = 320; /* ms */
   let at = own; /* the marked entry */
   let run = null; /* the motion of the mark: { from, to, box, motion } */
-  let leaving = 0;
+  let leaving = null; /* the link that is about to be opened */
 
   /* The browser stops drawing a page as soon as it gets the next one, a motion would freeze halfway.
      So the next page is opened when the motion is over. It is fetched before, that makes up for the time. */
@@ -28,11 +28,21 @@
   window.leave = (e, link, wait) => {
     e.preventDefault();
     ask(link);
-    clearTimeout(leaving);
-    leaving = setTimeout(() => {
-      leaving = 0;
+    leaving = link;
+    const go = () => {
+      if (leaving !== link) return;
+      leaving = null;
       location.href = link.href;
-    }, wait);
+    };
+    /* a motion starts with the next picture, and the one that shows its end has to be drawn */
+    let first = 0;
+    const look = now => {
+      first = first || now;
+      if (now - first < wait) requestAnimationFrame(look);
+      else setTimeout(go);
+    };
+    requestAnimationFrame(look);
+    setTimeout(go, wait + 100); /* not later than this */
   };
 
   let resting = 0; /* the mouse on a link */
@@ -143,8 +153,7 @@
   });
 
   window.addEventListener("pagehide", () => {
-    clearTimeout(leaving);
-    leaving = 0;
+    leaving = null;
     try {
       sessionStorage.setItem("mark", JSON.stringify({
         key, at, left: Date.now(), scroll: side.scrollTop, from: run && run.from, time: run && run.motion.currentTime

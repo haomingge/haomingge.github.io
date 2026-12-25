@@ -52,15 +52,56 @@ body {
     left: 0;
     z-index: -1;
     background-image:
+      linear-gradient(90deg, var(--sidebar-bg) var(--sidebar-width), transparent 0),
       var(--grid-cross),
       linear-gradient(var(--grid-line) 1px, transparent 1px),
       linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-    background-size: 120px 120px, 24px 24px, 24px 24px;
+    background-size: 100% 100%, 120px 120px, 24px 24px, 24px 24px;
     background-position:
+      0 0,
       calc(var(--sidebar-width) - 61px) -13px,
       0 47px,
       calc(var(--sidebar-width) - 1px) 0;
     pointer-events: none;
+  }
+}
+
+/* --- The mouse on the squared paper, see `_includes/sparks.html` --- */
+
+.squares { /* above the backgrounds, below the text */
+  position: fixed;
+  z-index: 0;
+  opacity: 0.1;
+  image-rendering: pixelated;
+  pointer-events: none;
+
+  .reading & {
+    opacity: 0.07;
+  }
+
+  .home-scene & { /* below the big blocks as well */
+    z-index: -1;
+  }
+}
+
+/* always layers of their own: the browser does not draw the page again when something shows up in them */
+.squares,
+.sparks {
+  will-change: transform;
+}
+
+.sparks {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2000;
+  overflow: hidden;
+  pointer-events: none;
+
+  canvas {
+    position: absolute;
   }
 }
 
@@ -570,8 +611,7 @@ $sidebar-display: "sidebar-display";
   overflow-y: auto;
   width: $sidebar-width;
   z-index: 99;
-  border-right: 1px solid var(--main-border-color);
-  background: var(--sidebar-bg);
+  border-right: 1px solid var(--main-border-color); /* the background is a part of the squared paper */
 
   /* Hide scrollbar for Chrome, Safari and Opera */
   &::-webkit-scrollbar {
@@ -1035,8 +1075,19 @@ $sidebar-display: "sidebar-display";
 
 #main,
 #search-result-wrapper {
-  /* the squares are paler behind the text */
-  background: linear-gradient(90deg, transparent, var(--main-bg) 4%, var(--main-bg) 96%, transparent);
+  position: relative;
+
+  /* the paper is paler behind the text */
+  &::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, transparent, var(--main-bg) 4%, var(--main-bg) 96%, transparent);
+  }
 }
 
 #core-wrapper,

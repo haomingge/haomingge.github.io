@@ -30,6 +30,8 @@ layout: compress
 
   <body{% if page.layout == "home" %} class="home-scene"{% elsif page.layout == "post" %} class="reading"{% endif %} data-topbar-visible="true">
 
+    {% include sparks.html %}
+
     {% include sidebar.html %}
 
     {% include topbar.html %}

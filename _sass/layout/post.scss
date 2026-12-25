@@ -12,8 +12,8 @@
   color: var(--text-color);
 }
 
-.reading #main { /* the text stands on plain paper */
-  background: none;
+.reading #main::before { /* the text stands on plain paper */
+  display: none;
 }
 
 img.preview-img {
@@ -272,8 +272,18 @@ nav[data-toggle="toc"] {
     #core-wrapper {
       min-height: 100vh;
       padding-bottom: 3rem;
-      background: var(--paper);
-      box-shadow: -1px 0 var(--line), 1px 0 var(--line);
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: -1;
+        background: var(--paper);
+        box-shadow: -1px 0 var(--line), 1px 0 var(--line);
+      }
     }
   }
 }

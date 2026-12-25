@@ -93,13 +93,18 @@
   <!-- `v`: each deployment has its own addresses, so the service worker can keep these files, see `assets/js/pwa/sw.js` -->
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
+  <!-- The posts need two more files. The other pages fetch them ahead, a post should not wait for them when it opens -->
   {% if site.toc and page.toc %}
     <link rel="stylesheet" href="{{ site.data.assets[origin].bootstrap-toc.css | relative_url }}">
+  {% elsif site.toc %}
+    <link rel="prefetch" href="{{ site.data.assets[origin].bootstrap-toc.css | relative_url }}">
   {% endif %}
 
+  <!-- Manific Popup -->
   {% if page.layout == 'page' or page.layout == 'post' %}
-    <!-- Manific Popup -->
     <link rel="stylesheet" href="{{ site.data.assets[origin].magnific-popup.css | relative_url }}">
+  {% else %}
+    <link rel="prefetch" href="{{ site.data.assets[origin].magnific-popup.css | relative_url }}">
   {% endif %}
 
   <!-- JavaScript -->

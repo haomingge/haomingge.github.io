@@ -15,7 +15,11 @@
   }
 
   #main {
-    background: none;
+    position: static;
+
+    &::before {
+      display: none;
+    }
   }
 
   #topbar-wrapper {
