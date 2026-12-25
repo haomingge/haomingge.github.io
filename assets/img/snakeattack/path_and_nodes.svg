@@ -30,7 +30,6 @@
   <path d="M 155 195 C 245 140, 320 95, 420 140 C 510 180, 585 165, 665 115" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6,4" opacity="0.7"/>
 
   <!-- Path breadcrumb squares (from newest on right to oldest on left) -->
-  <!-- path.First (index 0) near head -->
   <rect x="614" y="135" width="12" height="12" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
   <rect x="530" y="160" width="12" height="12" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
   <rect x="435" y="143" width="12" height="12" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
@@ -40,14 +39,13 @@
 
   <!-- Breadcrumb labels -->
   <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#b45309">
-    <text x="595" y="170">path.First (最新)</text>
+    <text x="605" y="172">path.First (最新)</text>
     <text x="125" y="218">path.Last</text>
   </g>
 
-  <!-- Equal-spaced Snake Nodes from head (right) to tail (left) -->
-  <!-- Head forward arrow -->
-  <line x1="668" y1="114" x2="722" y2="82" stroke="#16a34a" stroke-width="3" marker-end="url(#arrowGreen)"/>
-  <text x="692" y="75" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#15803d">前进方向</text>
+  <!-- Head forward arrow (starts cleanly ahead of head circle, well clear of head label!) -->
+  <line x1="681" y1="106" x2="736" y2="75" stroke="#16a34a" stroke-width="3" marker-end="url(#arrowGreen)"/>
+  <text x="710" y="65" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#15803d">前进方向</text>
 
   <!-- Node circles (head=0 to tail=9) -->
   <circle cx="665" cy="115" r="14" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
@@ -61,10 +59,10 @@
   <circle cx="231" cy="152" r="7" fill="#22c55e" stroke="#ffffff" stroke-width="2"/>
   <circle cx="182" cy="179" r="6" fill="#22c55e" stroke="#ffffff" stroke-width="2"/>
 
-  <!-- Node index labels -->
+  <!-- Node index labels (head label placed cleanly to the upper-left of node 0, zero overlap with forward arrow!) -->
   <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0f172a">
     <text x="665" y="119" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="11">0</text>
-    <text x="642" y="92" font-weight="600" fill="#15803d">nodes[0] 蛇头</text>
+    <text x="646" y="92" text-anchor="end" font-weight="600" fill="#15803d">nodes[0] 蛇头</text>
     <text x="612" y="145" text-anchor="middle" fill="#ffffff" font-size="10">1</text>
     <text x="557" y="165" text-anchor="middle" fill="#ffffff" font-size="10">2</text>
     <text x="500" y="167" text-anchor="middle" fill="#ffffff" font-size="10">3</text>

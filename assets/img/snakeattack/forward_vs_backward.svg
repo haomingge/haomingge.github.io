@@ -16,23 +16,23 @@
     <text x="181" y="28" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">正常前进：正向排列（第 1 节）</text>
     <text x="181" y="48" text-anchor="middle" font-size="12" fill="#2563eb" font-weight="600">先钉死蛇头 nodes[0]，顺着轨迹往蛇尾排</text>
 
-    <!-- Path curve -->
-    <path d="M 55 170 Q 175 110 305 135" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="5,4"/>
+    <!-- Path curve (raised slightly to leave generous space below) -->
+    <path d="M 55 155 Q 175 98 305 122" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="5,4"/>
 
     <!-- Nodes: tail(4) on left, head(0) on right -->
-    <circle cx="60" cy="168" r="7" fill="#86efac" stroke="#16a34a" stroke-width="1.5"/>
-    <circle cx="118" cy="145" r="8.5" fill="#4ade80" stroke="#16a34a" stroke-width="1.5"/>
-    <circle cx="178" cy="130" r="10" fill="#22c55e" stroke="#16a34a" stroke-width="1.5"/>
-    <circle cx="240" cy="128" r="11.5" fill="#22c55e" stroke="#16a34a" stroke-width="1.5"/>
+    <circle cx="60" cy="153" r="7" fill="#86efac" stroke="#16a34a" stroke-width="1.5"/>
+    <circle cx="118" cy="131" r="8.5" fill="#4ade80" stroke="#16a34a" stroke-width="1.5"/>
+    <circle cx="178" cy="117" r="10" fill="#22c55e" stroke="#16a34a" stroke-width="1.5"/>
+    <circle cx="240" cy="115" r="11.5" fill="#22c55e" stroke="#16a34a" stroke-width="1.5"/>
     <!-- Pinned Head -->
-    <circle cx="302" cy="135" r="14" fill="#15803d" stroke="#1e40af" stroke-width="3"/>
-    <text x="302" y="139" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="700">0</text>
-    <text x="302" y="108" text-anchor="middle" font-size="12" fill="#1e40af" font-weight="700">📌 锚点：蛇头</text>
+    <circle cx="302" cy="122" r="14" fill="#15803d" stroke="#1e40af" stroke-width="3"/>
+    <text x="302" y="126" text-anchor="middle" font-size="11" fill="#ffffff" font-weight="700">0</text>
+    <text x="302" y="96" text-anchor="middle" font-size="12" fill="#1e40af" font-weight="700">📌 锚点：蛇头</text>
 
-    <!-- Layout order arrows: right to left (0 -> 1 -> 2 -> 3 -> 4) -->
-    <path d="M 285 162 L 75 192" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrBlue)"/>
-    <text x="185" y="198" text-anchor="middle" font-size="12" fill="#1d4ed8" font-weight="600">排列顺序：0 → 1 → 2 → ... → 尾 (cursor.Next)</text>
-    <text x="181" y="226" text-anchor="middle" font-size="12" fill="#475569">效果：身体严丝合缝跟着蛇头往前走</text>
+    <!-- Layout order arrow cleanly separated ABOVE the label -->
+    <path d="M 285 154 L 82 174" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrBlue)"/>
+    <text x="181" y="202" text-anchor="middle" font-size="12" fill="#1d4ed8" font-weight="600">排列顺序：0 → 1 → 2 → ... → 尾 (cursor.Next)</text>
+    <text x="181" y="228" text-anchor="middle" font-size="12" fill="#475569">效果：身体严丝合缝跟着蛇头往前走</text>
   </g>
 
   <!-- Right Card: Backward Arrangement -->
@@ -42,26 +42,26 @@
     <text x="181" y="48" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="600">先钉死新尾端 mouthPos，顺着轨迹往蛇头反推</text>
 
     <!-- Path curve -->
-    <path d="M 55 170 Q 175 110 305 135" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="5,4"/>
+    <path d="M 55 155 Q 175 98 305 122" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="5,4"/>
 
-    <!-- Severed old tail faded -->
-    <circle cx="60" cy="168" r="6" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2,2"/>
-    <text x="62" y="192" text-anchor="middle" font-size="11" fill="#94a3b8">已截掉</text>
+    <!-- Severed old tail faded, label placed ABOVE dot so it never collides with bottom caption -->
+    <circle cx="60" cy="153" r="6" fill="none" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="2,2"/>
+    <text x="56" y="138" text-anchor="middle" font-size="11" fill="#94a3b8">已截掉</text>
 
     <!-- Opponent mouth / pinned tail at node 3 -->
-    <circle cx="118" cy="145" r="12" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
-    <text x="118" y="114" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="700">📌 锚点：对方嘴 mouthPos</text>
+    <circle cx="118" cy="131" r="12" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+    <text x="122" y="98" text-anchor="middle" font-size="12" fill="#dc2626" font-weight="700">📌 锚点：对方嘴 mouthPos</text>
 
     <!-- Remaining nodes pulled back along curve (2, 1, 0) -->
-    <circle cx="178" cy="130" r="10" fill="#22c55e" stroke="#16a34a" stroke-width="1.5"/>
-    <circle cx="240" cy="128" r="11.5" fill="#22c55e" stroke="#16a34a" stroke-width="1.5"/>
-    <!-- Pulled Head (was at 302, now pulled back as remainCount shrinks!) -->
-    <circle cx="302" cy="135" r="13" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,2"/>
-    <path d="M 295 135 L 256 130" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+    <circle cx="178" cy="117" r="10" fill="#22c55e" stroke="#16a34a" stroke-width="1.5"/>
+    <circle cx="240" cy="115" r="11.5" fill="#22c55e" stroke="#16a34a" stroke-width="1.5"/>
+    <!-- Pulled Head -->
+    <circle cx="302" cy="122" r="13" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,2"/>
+    <path d="M 295 122 L 256 117" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
 
-    <!-- Layout order arrow: left to right (last -> ... -> 1 -> 0) -->
-    <path d="M 125 168 L 265 156" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
-    <text x="195" y="198" text-anchor="middle" font-size="12" fill="#b91c1c" font-weight="600">反推顺序：尾 → ... → 1 → 0 (cursor.Previous)</text>
-    <text x="181" y="226" text-anchor="middle" font-size="12" fill="#475569">效果：节数每帧减少，蛇头被沿原路吸进嘴里</text>
+    <!-- Layout order arrow cleanly separated ABOVE the label -->
+    <path d="M 125 158 L 265 146" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+    <text x="181" y="202" text-anchor="middle" font-size="12" fill="#b91c1c" font-weight="600">反推顺序：尾 → ... → 1 → 0 (cursor.Previous)</text>
+    <text x="181" y="228" text-anchor="middle" font-size="12" fill="#475569">效果：节数每帧减少，蛇头被沿原路吸进嘴里</text>
   </g>
 </svg>
