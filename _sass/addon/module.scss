@@ -119,26 +119,11 @@
   padding-right: $val;
 }
 
-/* a frame with four handles, like the one around a selected object in an editor */
-@mixin framed {
-  $handle: linear-gradient(var(--ink), var(--ink));
-
-  position: relative;
-  background: var(--paper);
-  box-shadow: 0 0 0 1px var(--line-strong);
-
-  &::after {
-    content: "";
-    position: absolute;
-    top: -3px;
-    right: -3px;
-    bottom: -3px;
-    left: -3px;
-    background: $handle 0 0, $handle 100% 0, $handle 0 100%, $handle 100% 100%;
-    background-size: 5px 5px;
-    background-repeat: no-repeat;
-    pointer-events: none;
-  }
+/* the selected entry of a list: a plate of ink, `_includes/glide.html` moves it to the next one */
+@mixin chosen {
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--paper);
 }
 
 @mixin label($font-size: 1rem, $font-weight: 600, $color: var(--label-color)) {

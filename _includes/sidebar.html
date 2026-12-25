@@ -28,15 +28,15 @@
   <ul class="w-100">
 
     <!-- home -->
-    <li class="nav-item{% if page.layout == 'home' %}{{ " active" }}{% endif %}">
-      <a href="{{ '/' | relative_url }}" class="nav-link">
+    <li class="nav-item">
+      <a href="{{ '/' | relative_url }}" class="nav-link"{% if page.layout == 'home' %} aria-current="page"{% endif %}>
         <span>{{ site.data.locales[site.lang].tabs.home | upcase }}</span>
       </a>
     </li>
     <!-- the real tabs -->
     {% for tab in site.tabs %}
-    <li class="nav-item{% if tab.url == page.url %}{{ " active" }}{% endif %}">
-      <a href="{{ tab.url | relative_url }}" class="nav-link">
+    <li class="nav-item">
+      <a href="{{ tab.url | relative_url }}" class="nav-link"{% if tab.url == page.url %} aria-current="page"{% endif %}>
         {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
 
         <span>{{ site.data.locales[site.lang].tabs.[tab_name] | default: tab.title | upcase }}</span>
@@ -86,4 +86,7 @@
   </div> <!-- .sidebar-bottom -->
 
 {% endif %}
+
+  {% include glide.html %}
+
 </div><!-- #sidebar -->

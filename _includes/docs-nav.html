@@ -14,14 +14,11 @@
     <strong>{{ category }}{% if sub_category %} › {{ sub_category }}{% endif %}</strong>
   {% endif %}
 
+  <div class="docs-posts">
   {% for post in site.posts %}
     {% if post.categories[0] == category and post.categories[1] == sub_category %}
-      <a href="{{ post.url | relative_url }}"{% if post.url == page.url %} aria-current="page"{% endif %}>{{- post.title -}}</a>
+      <a href="{{ post.url | relative_url }}"{% if post.url == page.url %} aria-current="page"{% endif %}><span>{{ post.title }}</span></a>
     {% endif %}
   {% endfor %}
+  </div>
 </nav>
-
-<script type="text/javascript">
-  /* the list may be longer than the window */
-  document.querySelector("#docs-nav [aria-current]").scrollIntoView({ block: "nearest" });
-</script>

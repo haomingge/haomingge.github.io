@@ -1,0 +1,114 @@
+<!--
+  The mark of the selected entry in the sidebar glides over to the next one. It starts with the click and goes on
+  in the new page, so this has to run before that page is drawn.
+-->
+
+<script type="text/javascript">
+(() => {
+  const side = document.getElementById("sidebar");
+  const list = side.querySelector("ul, .docs-posts");
+  const links = [...list.querySelectorAll("a")];
+  const own = links.findIndex(link => link.hasAttribute("aria-current"));
+  const key = links.map(link => link.pathname).join();
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let at = own; /* the marked entry */
+  let run = null; /* the motion of the mark: { from, box, motion } */
+
+  /* the edges of an entry, counted from the corner of the list */
+  const edges = n => {
+    const a = list.getBoundingClientRect(), b = links[n].firstElementChild.getBoundingClientRect();
+    return { top: b.top - a.top, bottom: b.bottom - a.top, left: b.left - a.left, right: a.right - b.right };
+  };
+
+  function rest() {
+    if (run) run.box.remove();
+    run = null;
+    list.classList.remove("gliding");
+  }
+
+  function mark(n) {
+    rest();
+    links.forEach(link => link.removeAttribute("aria-current"));
+    if (links[n]) links[n].setAttribute("aria-current", "page");
+    at = n;
+  }
+
+  /* A copy of the list in inverted colors lies on top, it is clipped to the mark.
+     The front edge is faster than the rear one, that stretches the mark on its way. */
+  function glide(from, n, time) {
+    mark(n);
+    if (still.matches || !list.animate) return;
+
+    const to = edges(n), height = list.offsetHeight, down = to.top > from.top;
+    const spring = (k, t) => (1 - Math.exp(-k * t) * (1 + k * t)) / (1 - Math.exp(-k) * (1 + k));
+    const frames = [];
+    for (let i = 0; i <= 30; i++) {
+      const front = spring(11, i / 30), rear = spring(6.5, i / 30), thin = (front - rear) * 12;
+      const go = (edge, part) => from[edge] + (to[edge] - from[edge]) * part;
+      const top = go("top", down ? rear : front), bottom = go("bottom", down ? front : rear);
+      frames.push({ clipPath: `inset(${top}px ${go("right", front) + thin}px ${height - bottom}px ${go("left", front) + thin}px round 8px)` });
+    }
+
+    const box = document.createElement("div"), copy = list.cloneNode(true);
+    box.className = "glide";
+    box.setAttribute("aria-hidden", "true");
+    box.style.cssText = `top:${list.offsetTop}px;left:${list.offsetLeft}px;width:${list.offsetWidth}px`;
+    copy.querySelectorAll("a").forEach(link => link.tabIndex = -1);
+    box.append(copy);
+    list.after(box);
+    list.classList.add("gliding");
+
+    const motion = copy.animate(frames, 460);
+    motion.currentTime = time;
+    motion.onfinish = rest;
+    run = { from, box, motion };
+  }
+
+  /* where the mark was on the last page */
+  function arrive() {
+    let last = null;
+    try {
+      last = JSON.parse(sessionStorage.getItem("mark"));
+    } catch (e) { /* not allowed */ }
+    const [visit] = performance.getEntriesByType("navigation"), root = document.documentElement;
+    const comes = last && Date.now() - last.left < 9000 && visit && visit.type === "navigate";
+    if (comes && !location.hash) {
+      root.classList.add("arriving");
+      root.addEventListener("animationend", e => e.animationName === "arrive" && root.classList.remove("arriving"));
+    }
+    if (own < 0) return;
+    const same = last && last.key === key;
+    if (same) {
+      side.scrollTop = last.scroll;
+      if (last.at !== own && links[last.at]) glide(edges(last.at), own, 0);
+      else if (last.at === own && last.from) glide(last.from, own, last.time);
+    } else if (comes) { /* another list, there it unrolls from the left */
+      const to = edges(own);
+      glide({ ...to, right: list.offsetWidth - to.left }, own, 0);
+    }
+    links[own].scrollIntoView({ block: "nearest", behavior: same && !still.matches ? "smooth" : "auto" });
+  }
+
+  side.addEventListener("click", e => {
+    const n = links.indexOf(e.target.closest("a"));
+    if (n < 0 || n === at || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (at < 0) mark(n);
+    else glide(edges(at), n, 0);
+  });
+
+  window.addEventListener("pagehide", () => {
+    try {
+      sessionStorage.setItem("mark", JSON.stringify({
+        key, at, left: Date.now(), scroll: side.scrollTop, from: run && run.from, time: run && run.motion.currentTime
+      }));
+    } catch (e) { /* not allowed */ }
+  });
+  window.addEventListener("pageshow", e => {
+    if (!e.persisted) return; /* the browser has kept the page as it was left */
+    mark(own);
+    arrive();
+  });
+
+  arrive();
+})();
+</script>

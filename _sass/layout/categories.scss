@@ -89,11 +89,22 @@
   }
 }
 
+.docs-list a > span,
+.docs-list time {
+  transition: color 0.2s, transform 0.32s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
 @media (hover: hover) {
   .docs-list a:not(.img-link):hover {
-    @include framed;
-
     border-bottom: none;
+
+    > span {
+      transform: translateX(6px);
+    }
+
+    time {
+      color: inherit;
+    }
   }
 }
 
@@ -102,7 +113,7 @@
   padding: 0 0.75rem 2rem;
 
   strong,
-  a {
+  .docs-posts span {
     display: block;
     padding: 0.45rem 0.75rem;
     font-size: 0.9rem;
@@ -115,19 +126,14 @@
     color: var(--sidebar-active-color);
   }
 
-  a {
-    margin: 0.15rem 0.3rem;
+  .docs-posts a {
+    display: block;
+    padding: 0.075rem 0.3rem;
     scroll-margin: 5rem;
-
-    &[aria-current] {
-      @include framed;
-
-      color: var(--sidebar-active-color);
-      font-weight: 600;
-    }
   }
 
   .docs-back {
+    display: block;
     position: sticky;
     top: 0;
     z-index: 1;
@@ -137,6 +143,7 @@
     background: var(--paper);
     font-size: 1rem;
     font-weight: 600;
+    line-height: 1.35rem;
 
     i {
       width: 1.25rem;
@@ -146,7 +153,7 @@
 
 /* the sidebar is a drawer, make room for fingers */
 @media all and (max-width: 849px) {
-  #docs-nav a:not(.docs-back) {
+  #docs-nav .docs-posts span {
     padding-top: 0.5rem;
     padding-bottom: 0.5rem;
   }

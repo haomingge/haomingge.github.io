@@ -668,12 +668,32 @@ $sidebar-display: "sidebar-display";
     }
   }
 
-  .nav-item.active .nav-link {
+  a[aria-current] {
     font-weight: 600;
-    color: var(--sidebar-active-color);
 
     > span {
-      @include framed;
+      @include chosen;
+    }
+  }
+
+  /* The mark on its way: a copy of the list in inverted colors, clipped to the mark */
+  .gliding a[aria-current] > span {
+    background: none;
+    color: inherit;
+  }
+
+  .glide {
+    position: absolute;
+    pointer-events: none;
+
+    > * {
+      margin: 0;
+      background: var(--ink);
+    }
+
+    a > span {
+      background: none;
+      color: var(--paper);
     }
   }
 
@@ -728,9 +748,95 @@ $sidebar-display: "sidebar-display";
   } /* .sidebar-bottom */
 } /* #sidebar */
 
-@media (hover: hover) {
-  #sidebar .nav-item:not(.active) .nav-link:hover > span {
+/* It follows the pointer from entry to entry, see `assets/js/hover.js` */
+.follow-card {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background:
+    linear-gradient(var(--paper), var(--paper)) padding-box,
+    radial-gradient(15rem circle at var(--x) var(--y), var(--ink), var(--line)) border-box;
+  box-shadow: 0 10px 24px -14px rgba(20, 30, 40, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 0.32s cubic-bezier(0.2, 0.9, 0.25, 1),
+    width 0.32s cubic-bezier(0.2, 0.9, 0.25, 1),
+    height 0.32s cubic-bezier(0.2, 0.9, 0.25, 1),
+    opacity 0.2s;
+
+  &.shown {
+    opacity: 1;
+  }
+
+  #sidebar > & {
+    border: 0;
     background: var(--plate);
+    box-shadow: none;
+  }
+}
+
+/* a page that is reached from another one of the blog comes in softly, see `_includes/glide.html` */
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+.arriving #main > .row {
+  animation: arrive 0.5s cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .follow-card {
+    transition: none;
+  }
+
+  .inked::after,
+  .arriving #main > .row {
+    animation: none;
+  }
+}
+
+/* Ink spreads from the place of the click. It turns the card into `--ink`, and the text on it into the opposite. */
+@keyframes ink {
+  from {
+    clip-path: circle(0 at var(--x) var(--y));
+  }
+
+  to {
+    clip-path: circle(100% at var(--x) var(--y));
+  }
+}
+
+.inked {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    border-radius: 8px;
+    background: var(--ink-wash);
+    mix-blend-mode: difference;
+    pointer-events: none;
+    animation: ink 0.5s cubic-bezier(0.3, 0.7, 0.3, 1);
+  }
+}
+
+/* room for the card between the background and the text */
+.follow-room {
+  z-index: 0;
+
+  &:not(#sidebar) {
+    position: relative;
   }
 }
 

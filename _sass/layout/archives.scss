@@ -55,6 +55,9 @@
 
   ul {
     li {
+      position: relative;
+      margin: 0 -0.75rem;
+      padding: 0 0.75rem;
       font-size: 1.1rem;
       line-height: 3rem;
       white-space: nowrap;
@@ -95,12 +98,21 @@
   a {
     /* post title in Archvies */
     margin-left: 2.5rem;
-    position: relative;
-    top: 0.1rem;
+    line-height: 1;
+    vertical-align: -0.1rem;
     color: var(--text-color);
 
     &:hover {
       border-bottom: none;
+    }
+
+    &::after { /* the whole row is the link */
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
     }
 
     &::before {
