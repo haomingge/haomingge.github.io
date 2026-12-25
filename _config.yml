@@ -114,8 +114,6 @@ assets:
 pwa:
   enabled: true   # the option for PWA feature
 
-paginate: 10
-
 # ------------ The following options are not recommended to be modified ------------------
 
 kramdown:
@@ -188,7 +186,7 @@ exclude:
   - package*.json
 
 jekyll-archives:
-  enabled: [categories, tags]
+  enabled: [categories]
   layouts:
     category: category
     tag: tag

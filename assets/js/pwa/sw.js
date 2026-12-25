@@ -31,8 +31,8 @@ function isExcluded(url) {
 self.addEventListener('install', event => {
     event.waitUntil(
         caches.open(cacheName).then(cache => {
-            return cache.addAll(resource);
-        })
+            return cache.addAll(resource.map(url => new Request(url, { cache: 'reload' })));
+        }).then(() => self.skipWaiting())
     );
 });
 
@@ -50,13 +50,31 @@ self.addEventListener('activate', event => {
     );
 });
 
-self.addEventListener('message', (event) => {
-    if (event.data === 'SKIP_WAITING') {
-        self.skipWaiting();
+/* Own pages: network first, so that a new deployment shows up at once */
+async function networkFirst(request) {
+    try {
+        const response = await fetch(request, { cache: 'no-cache' });
+        if (response.ok) {
+            const cache = await caches.open(cacheName);
+            await cache.put(request, response.clone());
+        }
+        return response;
+    } catch (error) {
+        const cached = await caches.match(request);
+        if (cached) {
+            return cached;
+        }
+        throw error;
     }
-});
+}
 
 self.addEventListener('fetch', event => {
+    if (event.request.method === 'GET' &&
+        new URL(event.request.url).origin === self.location.origin) {
+        event.respondWith(networkFirst(event.request));
+        return;
+    }
+
     event.respondWith(
         caches.match(event.request).then(response => {
             if (response) {

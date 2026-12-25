@@ -4,14 +4,14 @@
 
 layout:
   post: 文章
-  category: 分类
+  category: 文档
   tag: 标签
 
 # The tabs of sidebar
 tabs:
   # format: <filename_without_extension>: <value>
   home: 首页
-  categories: 分类
+  categories: 文档
   tags: 标签
   archives: 归档
   about: 关于

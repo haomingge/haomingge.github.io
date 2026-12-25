@@ -8,7 +8,6 @@
   <a href="{url}">{title}</a>
   <div class="post-meta d-flex flex-column flex-sm-row text-muted mt-1 mb-1">
     {categories}
-    {tags}
   </div>
   <p>{snippet}</p>
 </div>
@@ -31,14 +30,6 @@ SimpleJekyllSearch({
         return `${value}`;
       } else {
         return `<div class="mr-sm-4"><i class="far fa-folder fa-fw"></i>${value}</div>`;
-      }
-    }
-
-    if (prop === 'tags') {
-      if (value === '') {
-        return `${value}`;
-      } else {
-        return `<div><i class="fa fa-tag fa-fw"></i>${value}</div>`;
       }
     }
   }
