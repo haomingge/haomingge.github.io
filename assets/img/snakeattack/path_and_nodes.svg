@@ -12,12 +12,12 @@
 
   <!-- Legend -->
   <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#334155">
-    <circle cx="34" cy="28" r="8" fill="#16a34a"/>
-    <text x="48" y="33">身体节点 nodes（固定间距 NodeDistance）</text>
-    <rect x="330" y="22" width="11" height="11" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-    <text x="348" y="33">轨迹点 path（面包屑，间隔 RecordDistance）</text>
-    <circle cx="645" cy="28" r="5" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="3,2"/>
-    <text x="657" y="33" fill="#64748b">待裁剪旧点</text>
+    <circle cx="30" cy="28" r="8" fill="#16a34a"/>
+    <text x="44" y="33">身体节点 mNodes（固定间距 0.05m）</text>
+    <rect x="290" y="22" width="11" height="11" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="308" y="33">轨迹点 mMovePoints（走够 0.05m 记一点）</text>
+    <circle cx="615" cy="28" r="5" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="3,2"/>
+    <text x="627" y="33" fill="#64748b">待裁剪旧点</text>
   </g>
 
   <!-- Old pruned trail (left) -->
@@ -29,21 +29,7 @@
   <!-- Active path curve -->
   <path d="M 155 195 C 245 140, 320 95, 420 140 C 510 180, 585 165, 665 115" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6,4" opacity="0.7"/>
 
-  <!-- Path breadcrumb squares (from newest on right to oldest on left) -->
-  <rect x="614" y="135" width="12" height="12" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
-  <rect x="530" y="160" width="12" height="12" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
-  <rect x="435" y="143" width="12" height="12" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
-  <rect x="335" y="109" width="12" height="12" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
-  <rect x="235" y="143" width="12" height="12" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
-  <rect x="149" y="189" width="12" height="12" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
-
-  <!-- Breadcrumb labels -->
-  <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#b45309">
-    <text x="605" y="172">path.First (最新)</text>
-    <text x="125" y="218">path.Last</text>
-  </g>
-
-  <!-- Head forward arrow (starts cleanly ahead of head circle, well clear of head label!) -->
+  <!-- Head forward arrow -->
   <line x1="681" y1="106" x2="736" y2="75" stroke="#16a34a" stroke-width="3" marker-end="url(#arrowGreen)"/>
   <text x="710" y="65" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" font-weight="600" fill="#15803d">前进方向</text>
 
@@ -59,25 +45,39 @@
   <circle cx="231" cy="152" r="7" fill="#22c55e" stroke="#ffffff" stroke-width="2"/>
   <circle cx="182" cy="179" r="6" fill="#22c55e" stroke="#ffffff" stroke-width="2"/>
 
-  <!-- Node index labels (head label placed cleanly to the upper-left of node 0, zero overlap with forward arrow!) -->
+  <!-- Path breadcrumb squares positioned cleanly in the curve gaps between nodes -->
+  <rect x="633" y="123" width="11" height="11" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+  <rect x="524" y="158" width="11" height="11" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+  <rect x="414" y="131" width="11" height="11" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+  <rect x="305" y="115" width="11" height="11" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+  <rect x="202" y="160" width="11" height="11" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+  <rect x="149" y="189" width="11" height="11" rx="2" fill="#fef3c7" stroke="#d97706" stroke-width="2.2"/>
+
+  <!-- Breadcrumb labels -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#b45309">
+    <text x="615" y="158">mMovePoints.First (最新)</text>
+    <text x="122" y="218">mMovePoints.Last</text>
+  </g>
+
+  <!-- Node index labels -->
   <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#0f172a">
     <text x="665" y="119" text-anchor="middle" fill="#ffffff" font-weight="700" font-size="11">0</text>
-    <text x="646" y="92" text-anchor="end" font-weight="600" fill="#15803d">nodes[0] 蛇头</text>
+    <text x="646" y="92" text-anchor="end" font-weight="600" fill="#15803d">mNodes[0] 蛇头</text>
     <text x="612" y="145" text-anchor="middle" fill="#ffffff" font-size="10">1</text>
     <text x="557" y="165" text-anchor="middle" fill="#ffffff" font-size="10">2</text>
     <text x="500" y="167" text-anchor="middle" fill="#ffffff" font-size="10">3</text>
     <text x="160" y="166" fill="#15803d" font-weight="600">蛇尾</text>
   </g>
 
-  <!-- Bracket showing NodeDistance -->
+  <!-- Bracket showing SNAKE_NODE_DISTANCE -->
   <path d="M 500 183 L 500 194 L 557 194 L 557 183" fill="none" stroke="#15803d" stroke-width="1.6"/>
-  <text x="528" y="212" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#15803d">NodeDistance (固定 0.05m)</text>
+  <text x="528" y="212" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#15803d">SNAKE_NODE_DISTANCE (0.05m)</text>
 
-  <!-- Cursor pointer callout -->
-  <line x1="341" y1="68" x2="341" y2="103" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
-  <rect x="242" y="44" width="200" height="24" rx="5" fill="#dbeafe" stroke="#93c5fd"/>
-  <text x="342" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#1d4ed8">游标 cursor 顺着轨迹往旧点找</text>
+  <!-- Cursor pointer callout pointing directly at the visible orange breadcrumb square at x=310.5 -->
+  <line x1="310.5" y1="68" x2="310.5" y2="109" stroke="#2563eb" stroke-width="2" marker-end="url(#arrowBlue)"/>
+  <rect x="195" y="44" width="232" height="24" rx="5" fill="#dbeafe" stroke="#93c5fd"/>
+  <text x="311" y="60" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" font-weight="600" fill="#1d4ed8">游标 curPointNode 顺着轨迹往旧点找</text>
 
   <!-- Bottom summary -->
-  <text x="390" y="278" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#475569">蛇头走够 RecordDistance 撒一颗轨迹点；每帧从 nodes[0] 出发，朝 cursor 方向每隔 NodeDistance 摆一节身体</text>
+  <text x="390" y="278" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12.5" fill="#475569">蛇头走够 0.05m 记一颗轨迹点；每帧从 mNodes[0] 出发，朝 curPointNode 方向每隔 0.05m 摆一节身体</text>
 </svg>

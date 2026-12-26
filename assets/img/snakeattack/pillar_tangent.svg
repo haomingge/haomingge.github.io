@@ -10,113 +10,84 @@
 
   <rect x="2" y="2" width="776" height="316" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
 
-  <!-- Left Main Diagram: Top-down tangent geometry (Unity XZ top-down: +X right, +Z up)
-       Pillar center c = (340, 150)
-       Orbit radius r = 90
-       Snake head p = (100, 230) -> p - c = (-240, +80) on screen = (-240, -80) in Unity (X, Z)
-       d = sqrt(240^2 + 80^2) = 252.982, unit dir = (-0.94868, +0.31623) on screen
-       cos(angle) = 90 / 252.982 = 0.35576 -> angle = 69.16 deg, sin(angle) = 0.93458
-       Unity Euler(0, +angle, 0) = clockwise rotation in top-down view => t1 at TOP-LEFT:
-         screen offset = (-57.0, -69.7) => t1 = (283.0, 80.3)
-         Check orthogonality: (t1 - c) dot (p - t1) = (-57.0, -69.7) dot (-183.0, +149.7) = 10431 - 10434 ≈ 0!
-       Unity Euler(0, -angle, 0) = counter-clockwise rotation in top-down view => t2 at BOTTOM:
-         screen offset = (-3.8, +89.9) => t2 = (336.2, 239.9)
-  -->
+  <!-- Left Main Diagram: Top-down tangent geometry -->
   <g font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
-    <text x="265" y="30" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">俯视图：求蛇头 p 到绕行圆的切点 t1、t2</text>
+    <text x="265" y="28" text-anchor="middle" font-size="14.5" font-weight="700" fill="#0f172a">俯视图：求蛇头 p 到绕行圆的切点 pos1、pos2</text>
 
-    <!-- Outer orbit circle (radius r = pillar + snake radius) -->
-    <circle cx="340" cy="150" r="90" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" stroke-dasharray="6,4"/>
+    <!-- Outer orbit circle (radius = pillar + snake radius) -->
+    <circle cx="340" cy="154" r="88" fill="#eff6ff" stroke="#3b82f6" stroke-width="2" stroke-dasharray="6,4"/>
     <!-- Inner solid pillar -->
-    <circle cx="340" cy="150" r="64" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
-    <text x="382" y="146" text-anchor="middle" font-size="12" fill="#475569">柱子</text>
+    <circle cx="340" cy="154" r="62" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+    <text x="382" y="150" text-anchor="middle" font-size="12" fill="#475569">柱子</text>
 
-    <!-- Hypotenuse c -> p (d) -->
-    <line x1="340" y1="150" x2="100" y2="230" stroke="#475569" stroke-width="2" stroke-dasharray="5,4"/>
-    <text x="208" y="210" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">距离 d = |p - c|（斜边）</text>
+    <!-- Hypotenuse c -> p (p2cDis): from (340, 154) to (100, 232) -->
+    <line x1="340" y1="154" x2="100" y2="232" stroke="#475569" stroke-width="2" stroke-dasharray="5,4"/>
+    <text transform="translate(212, 185) rotate(-18)" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">p2cDis = |p - c|（斜边）</text>
 
-    <!-- Radius c -> t1 (r) -->
-    <line x1="340" y1="150" x2="283" y2="80.3" stroke="#dc2626" stroke-width="2.5"/>
-    <text x="328" y="106" font-size="13" font-weight="700" fill="#dc2626">半径 r</text>
+    <!-- pos1 = (284.3, 85.9); pos2 = (336.3, 241.9) -->
+    <!-- Radius c -> pos1 (radius) -->
+    <line x1="340" y1="154" x2="284.3" y2="85.9" stroke="#dc2626" stroke-width="2.5"/>
+    <text x="326" y="110" font-size="12.5" font-weight="700" fill="#dc2626">radius</text>
 
-    <!-- Secondary radius c -> t2 and secondary tangent p -> t2 (faded) -->
-    <line x1="340" y1="150" x2="336.2" y2="239.9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
-    <line x1="100" y1="230" x2="336.2" y2="239.9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+    <!-- Secondary radius c -> pos2 and secondary tangent p -> pos2 (faded) -->
+    <line x1="340" y1="154" x2="336.3" y2="241.9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
+    <line x1="100" y1="232" x2="336.3" y2="241.9" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
 
-    <!-- Primary Tangent line p -> t1 -->
-    <line x1="100" y1="230" x2="276" y2="86" stroke="#16a34a" stroke-width="2.8" marker-end="url(#tanArrow)"/>
-    <text x="165" y="142" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">沿切线直走入弯</text>
+    <!-- Primary Tangent line p -> pos1 -->
+    <line x1="100" y1="232" x2="277.5" y2="91.5" stroke="#16a34a" stroke-width="2.8" marker-end="url(#tanArrow)"/>
+    <text x="150" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">沿切线直走入弯</text>
 
-    <!-- Exact Right-Angle Square Marker at t1 = (283.0, 80.3)
-         Unit vector t1->c = (0.633, 0.774), scale 13 => (+8.2, +10.1)
-         Unit vector t1->p = (-0.774, 0.633), scale 13 => (-10.1, +8.2)
-         Corner points:
-           A = t1 + (8.2, 10.1) = (291.2, 90.4)
-           B = t1 + (-1.9, 18.3) = (281.1, 98.6)
-           C = t1 + (-10.1, 8.2) = (272.9, 88.5)
-    -->
-    <polyline points="291.2,90.4 281.1,98.6 272.9,88.5" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+    <!-- Exact Right-Angle Square Marker at pos1 = (284.3, 85.9) -->
+    <polyline points="292.5,96.0 282.4,104.2 274.2,94.1" fill="none" stroke="#dc2626" stroke-width="2.2"/>
 
-    <!-- Clockwise angle arc (+angle) at center c from c->p (-0.949, 0.316) to c->t1 (-0.633, -0.774)
-         Start on r=33: (340 - 31.3, 150 + 10.4) = (308.7, 160.4)
-         End on r=33:   (340 - 20.9, 150 - 25.5) = (319.1, 124.5)
-         Sweep-flag = 1 (clockwise on screen = +angle in Unity!)
-    -->
-    <path d="M 308.7 160.4 A 33 33 0 0 1 319.1 124.5" fill="none" stroke="#2563eb" stroke-width="2.2"/>
-    <text x="284" y="146" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1d4ed8">+angle</text>
+    <!-- Clockwise angle arc (+angle) at center c -->
+    <path d="M 308.7 164.2 A 33 33 0 0 1 319.1 128.5" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+    <text x="288" y="150" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">+angle</text>
 
-    <!-- Points c, t1, t2, p -->
-    <circle cx="340" cy="150" r="4.5" fill="#0f172a"/>
-    <text x="352" y="168" font-size="13.5" font-weight="700" fill="#0f172a">c (柱心)</text>
+    <!-- Points c, pos1, pos2, p -->
+    <circle cx="340" cy="154" r="4.5" fill="#0f172a"/>
+    <text x="347" y="172" font-size="12.5" font-weight="700" fill="#0f172a">c (柱心)</text>
 
-    <circle cx="283" cy="80.3" r="5.5" fill="#dc2626"/>
-    <text x="283" y="65" text-anchor="middle" font-size="13.5" font-weight="700" fill="#dc2626">t1（+angle 切点，直角 90°）</text>
+    <circle cx="284.3" cy="85.9" r="5.5" fill="#dc2626"/>
+    <text x="246" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">pos1（+angle 切点，直角 90°）</text>
 
-    <circle cx="336.2" cy="239.9" r="4.5" fill="#64748b"/>
-    <text x="336" y="260" text-anchor="middle" font-size="12.5" fill="#64748b">另一切点 t2（-angle）</text>
+    <circle cx="336.3" cy="241.9" r="4.5" fill="#64748b"/>
+    <text x="336" y="263" text-anchor="middle" font-size="12.5" fill="#64748b">另一切点 pos2（-angle）</text>
 
-    <circle cx="100" cy="230" r="9" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
-    <text x="105" y="256" text-anchor="middle" font-size="13.5" font-weight="700" fill="#15803d">p（蛇头位置）</text>
+    <circle cx="100" cy="232" r="9" fill="#16a34a" stroke="#ffffff" stroke-width="2"/>
+    <text x="105" y="258" text-anchor="middle" font-size="13.5" font-weight="700" fill="#15803d">p（蛇头位置）</text>
 
     <!-- Formula caption -->
-    <text x="265" y="294" text-anchor="middle" font-size="12.5" fill="#334155">直角在切点 t1 处 ⇒ cos(angle) = 邻边 r / 斜边 d  （其中 r = 柱子半径 + 蛇身半径）</text>
+    <text x="265" y="295" text-anchor="middle" font-size="12" fill="#334155">直角在切点 pos1 处 ⇒ cos(angle) = radius / p2cDis （radius = 柱半径 + 蛇身半径）</text>
   </g>
 
-  <!-- Right Side Mini-Card: True S-curve across 4 pillars
-       Even pillars (0, 2): enter & pass on RIGHT (x > 107), counter-clockwise
-       Odd pillars (1, 3): enter & pass on LEFT (x < 107), clockwise
-  -->
+  <!-- Right Side Mini-Card: Actual simulated 4-pillar staggered route from Finish_02.prefab -->
   <g transform="translate(545, 22)" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif">
     <rect x="0" y="0" width="215" height="276" rx="10" fill="#ffffff" stroke="#cbd5e1"/>
-    <text x="107" y="26" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">奇偶交替选切点 → S 形换柱</text>
+    <text x="107" y="25" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">四柱真实绕行路线（俯视）</text>
 
-    <!-- 4 pillars from bottom (0) to top (3) -->
-    <circle cx="107" cy="222" r="16" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
-    <text x="107" y="226" text-anchor="middle" font-size="11" fill="#334155">柱 0</text>
+    <!-- 4 staggered pillars -->
+    <circle cx="96.9" cy="214.5" r="7.5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"/>
+    <text x="96.9" y="218" text-anchor="middle" font-size="9.5" fill="#334155" font-weight="700">0</text>
 
-    <circle cx="107" cy="166" r="16" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
-    <text x="107" y="170" text-anchor="middle" font-size="11" fill="#334155">柱 1</text>
+    <circle cx="122.3" cy="176.8" r="7.5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"/>
+    <text x="122.3" y="180.2" text-anchor="middle" font-size="9.5" fill="#334155" font-weight="700">1</text>
 
-    <circle cx="107" cy="110" r="16" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
-    <text x="107" y="114" text-anchor="middle" font-size="11" fill="#334155">柱 2</text>
+    <circle cx="79.4" cy="125.4" r="7.5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"/>
+    <text x="79.4" y="128.8" text-anchor="middle" font-size="9.5" fill="#334155" font-weight="700">2</text>
 
-    <circle cx="107" cy="54" r="16" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
-    <text x="107" y="58" text-anchor="middle" font-size="11" fill="#92400e" font-weight="700">柱 3</text>
+    <circle cx="135.6" cy="64.3" r="7.5" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+    <text x="135.6" y="67.7" text-anchor="middle" font-size="9.5" fill="#92400e" font-weight="700">3</text>
 
-    <!-- True S-slalom path:
-         Start bottom-right -> Pillar 0 right side (CCW: sweep=0 from (124,234) around right (128,222) to (121,208))
-         -> cross diagonally to Pillar 1 LEFT side ((93,180) around left (86,166) CW sweep=1 to (93,152))
-         -> cross diagonally to Pillar 2 RIGHT side ((121,124) around right (128,110) CCW sweep=0 to (121,96))
-         -> cross diagonally to Pillar 3 LEFT side ((93,68) around left & top CW sweep=1 to (128,54))
-    -->
-    <path d="M 146 248 L 124 234 A 21 21 0 0 0 121 208 L 93 180 A 21 21 0 0 1 93 152 L 121 124 A 21 21 0 0 0 121 96 L 93 68 A 21 21 0 1 1 128 56" fill="none" stroke="#2563eb" stroke-width="2.3" marker-end="url(#sArrow)"/>
+    <!-- Exact simulated snake head path -->
+    <path d="M 112.3 246.0 L 109.0 213.3 L 108.8 212.0 L 107.4 208.3 L 104.8 205.2 L 101.4 203.2 L 97.6 202.3 L 93.6 202.8 L 90.0 204.5 L 87.2 207.2 L 85.3 210.7 L 84.7 214.6 L 85.4 218.6 L 87.3 222.0 L 90.3 224.7 L 93.9 226.3 L 97.9 226.6 L 101.7 225.7 L 105.1 223.6 L 107.5 220.5 L 110.6 173.5 L 112.3 169.9 L 115.0 167.0 L 118.5 165.2 L 122.5 164.6 L 126.4 165.3 L 129.8 167.2 L 132.5 170.2 L 134.1 173.8 L 134.4 177.8 L 133.5 181.6 L 131.3 184.9 L 128.2 187.4 L 124.5 188.8 L 120.5 188.8 L 116.7 187.6 L 113.5 185.3 L 90.5 120.2 L 88.2 116.9 L 85.0 114.5 L 81.2 113.3 L 77.3 113.4 L 73.5 114.7 L 70.4 117.2 L 68.3 120.5 L 67.3 124.4 L 67.6 128.3 L 69.2 132.0 L 71.9 134.9 L 75.3 136.8 L 79.2 137.6 L 83.2 137.0 L 86.7 135.2 L 124.6 59.0 L 126.9 55.8 L 130.1 53.4 L 133.9 52.2 L 137.8 52.3 L 141.6 53.7 L 144.7 56.2 L 146.8 59.6 L 147.7 63.4 L 147.3 67.4 L 145.7 71.0 L 143.0 73.9 L 139.6 75.8 L 135.7 76.5 L 131.7 75.9 L 128.2 74.0 L 125.5 71.2" fill="none" stroke="#2563eb" stroke-width="1.9" marker-end="url(#sArrow)"/>
 
-    <!-- Side hints -->
-    <text x="150" y="225" font-size="10.5" fill="#1d4ed8">右进</text>
-    <text x="52" y="169" font-size="10.5" fill="#1d4ed8">左进</text>
-    <text x="150" y="113" font-size="10.5" fill="#1d4ed8">右进</text>
-    <text x="52" y="57" font-size="10.5" fill="#1d4ed8">左进</text>
+    <!-- Annotations -->
+    <text x="46" y="218" text-anchor="middle" font-size="10.5" fill="#475569">绕近一圈</text>
+    <text x="174" y="180" text-anchor="middle" font-size="10.5" fill="#475569">绕近一圈</text>
+    <text x="33" y="128" text-anchor="middle" font-size="10.5" fill="#475569">绕近一圈</text>
+    <text x="178" y="67" text-anchor="middle" font-size="10.5" fill="#92400e" font-weight="600">盘升到顶</text>
 
-    <text x="107" y="266" text-anchor="middle" font-size="11.5" fill="#475569">偶柱走右侧、奇柱走左侧</text>
+    <text x="107" y="266" text-anchor="middle" font-size="11" fill="#475569">中间柱各绕近一圈 (+0.4m)，末柱盘到顶</text>
   </g>
 </svg>
