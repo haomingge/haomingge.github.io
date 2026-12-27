@@ -86,8 +86,8 @@
     <text x="46" y="218" text-anchor="middle" font-size="10.5" fill="#475569">绕近一圈</text>
     <text x="174" y="180" text-anchor="middle" font-size="10.5" fill="#475569">绕近一圈</text>
     <text x="33" y="128" text-anchor="middle" font-size="10.5" fill="#475569">绕近一圈</text>
-    <text x="178" y="67" text-anchor="middle" font-size="10.5" fill="#92400e" font-weight="600">盘升到顶</text>
+    <text x="178" y="67" text-anchor="middle" font-size="10.5" fill="#92400e" font-weight="600">盘上柱身</text>
 
-    <text x="107" y="266" text-anchor="middle" font-size="11" fill="#475569">中间柱各绕近一圈 (+0.4m)，末柱盘到顶</text>
+    <text x="107" y="266" text-anchor="middle" font-size="11" fill="#475569">中间柱各绕近一圈 (+0.4m)，末柱盘上结算</text>
   </g>
 </svg>
